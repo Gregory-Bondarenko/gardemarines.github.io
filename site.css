@@ -1,0 +1,186 @@
+@font-face {font-family:Spectral;src:url(fonts/spectral-600.woff2);font-weight:600;font-display:swap}
+@font-face {font-family:Golos;src:url(fonts/golos-text-var.woff2);font-weight:400 600;font-display:swap}
+:root {
+  --base:#141413; --panel:#1b1b19; --paper:#f7f4eb; --accent:#eac16e; --muted:#bbb8ae; --rule:#393834;
+  --body:Golos,system-ui,sans-serif; --display:Spectral,Georgia,serif;
+  --shade:linear-gradient(90deg,rgba(10,10,9,.5),transparent 70%),linear-gradient(0deg,#141413,transparent 28%);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html,body {overflow-x:clip}
+html {scroll-behavior:smooth;scroll-padding-top:5rem}
+body {font:400 1rem/1.5 var(--body);color:var(--paper);background:var(--base)}
+h1,h2,h3 {font:600 clamp(2rem,4vw,3rem)/1.13 var(--display);overflow-wrap:break-word;min-width:0}
+h3 {font-size:1.55rem}
+ul {list-style:none}
+a,summary {color:var(--accent);text-underline-offset:.28em;cursor:pointer}
+a:hover,summary:hover {color:var(--paper)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.page-width {width:min(88%,1160px);margin:auto}
+.skip-link {position:fixed;top:-6rem;padding:1rem;background:var(--base);z-index:20}
+.skip-link:focus {top:0}
+.masthead {position:sticky;top:0;z-index:10;background:var(--base);border-bottom:1px solid var(--rule)}
+.masthead::after {content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--progress,0))}
+.masthead-inner,.footer-inner,.wordmark,nav,.section-head {display:flex;align-items:center;justify-content:space-between}
+.masthead-inner,.footer-inner {min-height:72px}
+.wordmark,nav a,.footer-inner a {display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--paper)}
+.wordmark {gap:.6rem;font-size:.88rem;letter-spacing:.08em}
+.wordmark span,nav a[aria-current],nav a:hover {color:var(--accent)}
+.wordmark img,.club-crest {mix-blend-mode:screen}
+nav {gap:clamp(1.3rem,3vw,3rem);font-size:.94rem}
+.opening {background:var(--shade),url(aurora.webp) 50% center/cover no-repeat;isolation:isolate}
+.opening-copy {min-height:clamp(240px,33.333vw,720px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem}
+.club-crest {width:clamp(110px,11vw,178px);aspect-ratio:1;border-radius:50%}
+.opening h1,.cup-heading h1 {font-size:clamp(2rem,5.25vw,6rem);letter-spacing:-.025em}
+.history-link:after {content:"";display:inline-block;width:.45rem;height:.45rem;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0}
+
+.content-section {padding-block:clamp(3rem,5vw,5rem)}
+.section-head {gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+.result-place,.section-head p,.roster-copy p,dt,small,.score-key,time {color:var(--muted)}
+.result-win,.eyebrow,.yearbook a:hover strong {color:var(--accent)}
+.roster-section {background:radial-gradient(ellipse at 68% 50%,#201e18,transparent 58%);padding-block:1.5rem}
+.roster-layout {border-top:1px solid var(--rule)}
+.back {display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;line-height:20px}
+.back svg {display:block;flex:none;width:19px;height:20px}
+.back span {display:block}
+.back:hover {color:var(--paper)}
+#radarCanvas {justify-self:center}
+@media(max-width:720px){
+ .roster-section {background:radial-gradient(ellipse at 50% 62%,#201e18,transparent 68%)}
+}
+.roster-layout {display:block}
+.roster-copy p {margin:.6rem 0 1.3rem}
+canvas {display:block;width:100%;height:auto;max-width:620px}
+.fleet-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.fleet-metrics {padding-block:2rem;border-block:1px solid var(--rule)}
+.fleet-metrics dl {display:flex;gap:clamp(2rem,5vw,5rem);margin-top:1rem}
+.fleet-metrics dd {font:600 clamp(2rem,4vw,3.8rem)/1.2 var(--display);color:var(--accent)}
+.battle-time {margin-top:2rem}
+.battle-time p {display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:clamp(1rem,2vw,1.4rem);margin:.7rem 0}
+.battle-time span {white-space:nowrap}
+.footer-inner {flex-direction:row-reverse;border-top:1px solid var(--rule)}
+.tournament-detail {padding-block:2rem 5rem}
+.event-page {display:block}
+.event-page:target,.event-pages:not(:has(:target)) article:first-child {display:block}
+.cup-heading {padding:2rem 0;border-bottom:1px solid var(--rule)}
+.cup-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:4rem;padding-top:2rem}
+.cup-layout h2 {font-size:2rem}
+.cup-road {position:relative}
+.cup-road:before {content:"";position:absolute;left:0;top:5rem;bottom:0;width:1px;background:var(--accent);transform-origin:top;transform:scaleY(var(--journey,0));z-index:1}
+.cup-stage {position:relative;border-left:1px solid var(--rule);padding:1.5rem 0 .75rem 1.5rem}
+.score-key {margin:.45rem 0 1.5rem;font-size:.9rem}
+.cup-stage:before {content:"";position:absolute;left:-4px;top:2.1rem;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.stage-fork {border-top:1px solid var(--rule);margin-top:.7rem}
+
+.match-lines li {display:grid;grid-template-columns:auto 1fr auto;gap:.35rem .7rem;padding:.65rem 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.record {grid-column:2/-1;font-size:.85rem}
+.cup-summary {position:sticky;top:6rem;align-self:start;padding:1.5rem;background:var(--panel)}
+.cup-summary dt {margin-top:1rem}
+.cup-summary dd {font-size:1.6rem;color:var(--accent)}
+.cup-summary small {display:block;font-size:.86rem}
+.cup-summary summary {padding-block:.85rem}
+.cup-summary li {display:flex;justify-content:space-between;padding:.3rem 0}
+@media(max-width:950px){
+ .cup-layout {grid-template-columns:1fr;gap:2rem}
+ .cup-summary {position:static}
+ .page-width {width:92%}
+}
+@media(max-width:720px){
+ html {scroll-padding-top:6.5rem}
+ .masthead-inner {flex-direction:column;padding-top:.45rem}
+ nav {width:100%;gap:.3rem}
+ .opening {background:linear-gradient(0deg,var(--base) 32%,transparent 52%),url(aurora.webp) 89% top/auto 68% no-repeat}
+ .opening-copy {min-height:420px;justify-content:flex-end;gap:.45rem;padding-bottom:1rem}
+ .opening h1 {font-size:clamp(2.2rem,10vw,3.8rem)}
+ .club-crest {width:90px}
+ .roster-layout,.stage-fork,.fleet-metrics {grid-template-columns:1fr;gap:1rem}
+ .roster-copy {padding-top:1rem}
+ .stage-fork {gap:0}
+ .fleet-metrics {gap:1.75rem}
+ .fleet-metrics dl {display:grid;grid-template-columns:1fr 1fr}
+ .cup-stage {padding-left:1rem}
+ .footer-inner {font-size:.85rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .opening-copy {animation:arrival .65s ease-out}
+ @keyframes arrival {from {opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}.cup-road:before {transform:none}}
+
+.opening-copy {gap:.6rem}
+
+.roster-copy p {color:var(--accent);font-size:1.2rem}
+.stage-fork {border:0}
+.stage-fork>.match-lines li {font-size:1.15rem;gap:1.4rem;align-items:center}
+.stage-fork time {font-size:.93rem}
+.stage-fork strong {color:var(--accent)}
+.practice summary {display:flex;align-items:center;gap:.55rem;min-height:44px;color:var(--muted);font-size:.93rem}
+.practice summary::before {content:'+';color:var(--accent);width:.7rem}
+.practice[open] summary::before {content:'−'}
+.practice ul {padding-left:1rem;border-left:1px solid var(--rule);font-size:.93rem;color:var(--muted)}
+.practice strong {color:inherit}
+.cup-summary {background:none;border-top:2px solid var(--accent);padding:1.25rem 0}
+.cup-summary dl {margin-bottom:1.2rem}
+.cup-summary details {border-top:1px solid var(--rule)}
+@media(max-width:950px){
+.opening-copy {gap:.4rem}
+.club-crest {width:90px}
+}
+@media(max-width:720px){
+
+.opening {background-size:auto,auto min(68%,74vw)}
+.opening-copy {min-height:clamp(380px,106vw,450px)}
+.stage-fork>.match-lines li {gap:.5rem .85rem}
+}
+.event-page {scroll-margin-top:4rem}
+@media(min-width:721px) and (max-width:950px){.opening {background-position:50% center}}
+
+
+@media(max-width:720px){
+ .opening {background:linear-gradient(to bottom,transparent 44vw,var(--base) 51vw),url(aurora.webp) right top/153vw auto no-repeat}
+ .opening-copy {min-height:0;padding-top:51vw}
+ .club-crest {width:75px}
+}
+.yearbook>section {display:grid;grid-template-columns:16% minmax(0,1fr);border-top:2px solid #a08b60}
+.yearbook h3 {font-size:1.75rem;color:var(--accent);padding-top:1rem}
+.results li+li {border-top:1px solid var(--rule)}
+.result-row {display:grid;grid-template-columns:1fr 1fr 12rem;align-items:center;min-height:4rem;gap:.65rem;color:var(--paper);text-decoration:none;padding:.75rem 0}
+.result-row strong {font-weight:500;font-size:1.1rem}
+.history-link {display:flex;align-items:center;gap:.7rem;justify-content:end;color:var(--accent);font-size:.92rem;padding-right:.3rem}
+a.result-row:hover .history-link {text-decoration:underline}
+@media(max-width:720px){
+ nav {justify-content:center;gap:2.4rem}
+ .yearbook>section {display:block}
+ .yearbook h3 {font-size:1.45rem;padding-top:.85rem}
+ .result-row {grid-template-columns:1fr 1fr;min-height:3.3rem;font-size:.89rem}
+ .result-row strong {font-size:.96rem}
+ .result-row span:nth-child(2) {text-align:right}
+ .history-link {grid-column:1/-1;justify-content:start}
+}
+@media(min-width:721px){
+
+}
+@media(max-width:720px){.roster-copy {padding-top:0}}
+@supports (animation-timeline:view()) {
+ @media(prefers-reduced-motion:no-preference) {
+  .opening {position:relative;overflow:hidden}
+  .opening::before {content:"";position:absolute;inset:0;z-index:-1;background:inherit;transform-origin:70% 66%;
+    animation:panorama linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes panorama {to {transform:scale(1.055)}}
+ }
+}
+
+.roster-layout .roster-copy {display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;padding-top:2rem}
+.roster-layout .roster-copy p {margin:0;font-size:clamp(.95rem,2vw,1.25rem)}
+.roster-section {background:var(--base);padding:0 0 2rem}
+.scope {position:relative;isolation:isolate;display:grid;place-items:center;margin-top:1rem}
+.scope::before {content:"";position:absolute;inset:0;z-index:-1;background:url(chart.svg) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+#radarCanvas {max-width:660px;background:radial-gradient(circle,#141413 60%,transparent 70%)}
+@media(max-width:720px){
+ .roster-layout .roster-copy {align-items:center;justify-content:center;flex-direction:column}
+ .scope {margin-inline:-3vw}
+}
+.info {max-width:760px}
+.info h2 {font-size:1.55rem;margin-top:2rem}
+.info p {margin-top:1rem;line-height:1.7}
+.footer-inner {flex-wrap:wrap;gap:.45rem 1rem;padding-block:.75rem}
+@media(max-width:600px){.footer-inner .wordmark{order:3;flex-basis:100%}}
