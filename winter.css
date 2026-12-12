@@ -1,0 +1,151 @@
+.winter {padding-block:2rem 5rem}
+.winter .cup-heading,.calc-head,.row {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.winter .cup-heading {padding-block:clamp(2rem,5vw,4rem)}
+.winter .cup-heading h1 {margin-top:.7rem;font-size:clamp(2.4rem,7vw,5.6rem)}
+.schedule {margin-top:3rem;max-width:49rem}
+.schedule h2 {font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.75rem}
+.schedule .pending {display:block;color:var(--muted);font-size:1rem;padding-bottom:1.35rem}
+.schedule summary {min-height:54px}
+.calc-head {margin:1rem 0 1.5rem;gap:.55rem;align-items:baseline}
+@media(max-width:720px){.winter {padding-block:1.35rem 3rem}.winter .cup-heading {gap:1.6rem}.schedule {margin-top:2rem}}
+.calc-head {margin:1rem 0 2rem;align-items:center}
+.calc-head h1 {font-size:clamp(1.9rem,3.8vw,3rem)}
+.calc {color-scheme:dark;font-variant-numeric:tabular-nums}
+.calc button,.calc select {
+  font:inherit;color:inherit;background:transparent;border:0;min-height:44px;min-width:0;
+}
+.calc button,.calc select {cursor:pointer;touch-action:manipulation}
+.calc button:disabled {opacity:.48;cursor:default}
+.calc button:hover:enabled {color:var(--accent)}
+.desk {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:5%;border-top:1px solid var(--rule);padding:1.45rem 0}
+.calc h2 {font-size:1.65rem}
+.desk section>.row {min-height:44px}
+.calc select {width:100%;border:1px solid #524f45;background:var(--panel);padding:.6rem .8rem;border-radius:4px}
+
+.calc .ship,.slot {display:grid;grid-template-columns:1.55rem 1fr 4rem 2.75rem;align-items:center;gap:.55rem;width:100%;text-align:left;border-bottom:1px solid var(--rule)}
+#list {max-height:clamp(19rem,54vh,36rem);overflow:auto;scrollbar-color:#776749 transparent}
+#list p {margin-top:1rem;color:var(--muted)}
+.calc .ship {min-height:46px}
+.ship span,.slot span {overflow-wrap:anywhere}
+.symbol {width:21px;height:18px;color:var(--muted)}
+.ship em {font-style:normal;color:var(--accent)}
+.ship b,.slot b {font-weight:500;text-align:right}
+.ship i,.slot button {color:var(--accent);font:400 1.35rem var(--body);text-align:center}
+.ship:hover:enabled,.ship:focus-visible {background:var(--panel)}
+.ship:focus-visible {outline-offset:-2px}
+.balance {margin:1rem 0 .45rem;color:var(--muted);font-size:.94rem;gap:.3rem}
+.balance strong {font:600 2.2rem/1.2 var(--display);color:var(--paper)}
+progress {appearance:none;width:100%;height:4px;display:block;border:0;background:var(--rule);color:var(--accent)}
+progress::-webkit-progress-bar {background:var(--rule)}
+progress::-webkit-progress-value {background:currentColor}
+progress::-moz-progress-bar {background:currentColor}
+#checks {display:grid;grid-template-columns:1fr 1fr;gap:.8rem 8%;margin:1.4rem 0 .85rem}
+#checks span {display:flex;align-items:center;gap:.45rem;font-size:.93rem}
+#checks b {margin-left:auto;font-weight:500}
+.met .symbol,.met b,#status {color:var(--accent)}
+#status {margin:1rem 0;font-size:1.2rem;font-weight:600}
+.bad,#status.bad {color:#ffa396}
+.slot {min-height:48px}
+.rules {border-top:1px solid var(--rule)}
+.rules summary {padding:1rem 0}
+.rules p {margin-bottom:.55rem}
+#quick {display:none}
+@media(max-width:760px){
+ .desk {display:block;border:0;padding-top:.9rem}
+ .calc-head {display:block;margin-bottom:0}
+ #quick {display:flex;align-items:center;justify-content:space-between;font-size:.9rem;position:sticky;top:56px;z-index:3;background:var(--base);border-bottom:1px solid var(--rule)}
+ #quick a {display:flex;align-items:center;min-height:46px;text-decoration:none}
+ #catalog,#selection {scroll-margin-top:4.7rem}
+ #list {max-height:43svh}
+ #selection {margin-top:1.5rem}
+
+ #checks {gap:.8rem 4%}
+ #checks span {font-size:.85rem}
+}
+@media(min-width:721px) and (max-width:760px){#quick {top:72px}}
+@media(max-width:370px){.actions {justify-content:space-between}.actions #clear {margin-left:0}}
+.search {display:grid;grid-template-columns:1fr auto;gap:1rem;margin:.75rem 0 .45rem}
+#price {color:var(--accent);padding:0 .6rem}
+.actions {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:1.1rem;gap:0 1rem}
+.actions button {font-size:.91rem;color:var(--accent);display:inline-flex;align-items:center;gap:.45rem}
+.actions button:enabled:hover,#price:hover {text-decoration:underline;text-underline-offset:.25rem}
+.actions #clear {color:var(--muted)}
+.rules p {color:var(--muted);font-size:.94rem}
+.prices {overflow:auto;max-height:65vh;margin:1.25rem 0;scrollbar-color:#776749 transparent}
+.prices table {width:100%;border-spacing:0;min-width:860px;table-layout:fixed;font-size:.92rem}
+.prices th,.prices td {padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--rule)}
+.prices th {position:sticky;top:0;background:var(--panel);color:var(--accent);font-weight:500}
+.prices td+td {border-left:1px solid var(--rule)}
+.prices td div {display:flex;justify-content:space-between;gap:.5rem}
+.prices b {font-weight:500;color:var(--accent)}
+@media(max-width:760px){.actions {justify-content:start}.prices table {min-width:800px}}
+.winter .cup-heading {align-items:flex-end}
+.winter .cup-heading h1 {line-height:1.04}
+.winter .primary {
+ display:inline-flex;align-items:center;justify-content:center;gap:.8rem;
+ min-height:62px;padding:.9rem 1.65rem;margin-bottom:.45rem;
+ color:#17150f;background:var(--accent);border-radius:5px;
+ font-size:clamp(1.05rem,1.55vw,1.25rem);font-weight:600;text-decoration:none;
+}
+.winter .primary:hover {background:#f5d490}
+.calc .symbol {width:24px;height:18px}
+.picker {position:relative;min-width:0}
+.picker select {appearance:none;padding-right:2.9rem;min-height:48px}
+.picker::after {
+ content:"";position:absolute;right:1.15rem;top:calc(50% - 6px);
+ border:solid var(--accent);border-width:0 2px 2px 0;
+ width:8px;height:8px;transform:rotate(45deg);pointer-events:none;
+}
+#price {display:inline-flex;align-items:center;gap:.55rem;min-height:48px}
+#price::after {
+ content:"";width:13px;height:16px;background:currentColor;
+ clip-path:polygon(43% 0,57% 0,57% 77%,90% 50%,100% 59%,50% 100%,0 59%,10% 50%,43% 77%);
+}
+#price.ascending::after {transform:rotate(180deg)}
+#roster:not(:empty) {margin-top:1.25rem;border-top:2px solid #85704b;padding-top:.45rem}
+.slot.group-start {border-top:1px solid #686253}
+.slot button {display:grid;place-items:center}
+.plus {display:block;width:16px;height:16px;justify-self:center;position:relative}
+.plus:before,.plus:after {content:"";position:absolute;inset:7px 0;background:currentColor}
+.plus:after {transform:rotate(90deg)}
+.slot .plus {transform:rotate(45deg)}
+#quick .warning {color:#ffa396;text-decoration:underline}
+.rules summary {font-weight:500}
+@media(max-width:900px) {
+ .winter .primary {width:100%;margin:0;min-height:58px}
+ .winter .cup-heading {gap:1.25rem}
+ .prices {max-height:58svh;margin-top:.5rem}
+}
+@media(max-width:720px){
+ .calculator .masthead-inner {min-height:55px;flex-direction:row;padding:0}
+ .calculator .wordmark strong {display:none}
+ .calculator .wordmark {gap:.3rem}
+ .calculator nav {width:auto;gap:1.1rem}
+ .winter {padding-block:1rem calc(2rem + env(safe-area-inset-bottom))}
+ .calc-head {margin:.6rem 0}
+ .calc-head h1 {font-size:clamp(1.6rem,7.6vw,2.1rem)}
+ .calc h2 {font-size:1.45rem}
+ .calc .ship,.slot {grid-template-columns:24px minmax(0,1fr) 2rem 44px;min-height:50px;gap:.45rem}
+ .actions {display:grid;gap:0;justify-content:stretch}
+ .actions button {justify-content:center;border-bottom:1px solid var(--rule);min-height:48px}
+ #checks span {font-size:clamp(.79rem,3.55vw,.98rem)}
+ #checks .symbol {width:20px}
+ #checks {gap:.65rem 4%}
+ #list {max-height:clamp(200px,43svh,440px)}
+ .calculator {scroll-padding:0}
+ #catalog,#selection {scroll-margin-top:.25rem}
+ #quick a {min-height:48px}
+ .calculator .footer-inner {font-size:.77rem}
+}
+@media(max-height:500px) and (orientation:landscape) {
+ .calculator .masthead {position:static}
+ #quick {top:0}
+ #list {max-height:58svh}
+}
+
+@media(max-width:900px){
+ .prices table {min-width:692px;font-size:.86rem}
+ .prices th,.prices td {padding:.58rem .55rem}
+ .prices td div {gap:.35rem}
+ .prices {scrollbar-width:thin}
+}
