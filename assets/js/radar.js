@@ -265,10 +265,11 @@
     });
   }
 
+  let frameId = null;
   function frame(){
     sweep=norm(sweep+SPEED);
     totalAngle+=SPEED;
-    if(totalAngle>=TAU*TOTAL+0.01){reset();return requestAnimationFrame(frame);}
+    if(totalAngle>=TAU*TOTAL+0.01){reset();frameId=requestAnimationFrame(frame);return;}
 
     const passes=totalAngle/TAU;
     dots.forEach(d=>{
@@ -286,12 +287,18 @@
     });
 
     drawBg();drawSweep();drawDots();
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
 
-  // запускаем только когда секция попадает в viewport
-  const radarObs=new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting){ radarObs.disconnect(); frame(); }
-  },{threshold:0.2});
+  // Pause outside the viewport without resetting the sweep or fading labels.
+  const radarObs = new IntersectionObserver(entries => {
+    const visible = entries[entries.length - 1].isIntersecting;
+    if (visible && frameId === null) {
+      frameId = requestAnimationFrame(frame);
+    } else if (!visible && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+  });
   radarObs.observe(cv);
 })();
