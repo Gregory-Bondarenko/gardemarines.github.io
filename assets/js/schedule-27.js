@@ -1,7 +1,8 @@
+const english = document.documentElement.lang === 'en'
 // Add stages in playing order. Each match or practice has date, opponent and result strings.
 // Until a match is played, use its start time with time zone for result.
 const stages = [
-  { title: "Турнирные матчи", matches: [], practice: [] }
+  { title: english ? 'Tournament matches' : 'Турнирные матчи', matches: [], practice: [] }
 ];
 
 function matchList(games, emptyText) {
@@ -35,9 +36,9 @@ for (const stage of stages) {
   const details = document.createElement('details');
   details.className = 'practice';
   const summary = document.createElement('summary');
-  summary.textContent = 'Тренировки' + (stage.practice.length ? ' (' + stage.practice.length + ')' : '');
-  details.append(summary, matchList(stage.practice, 'Даты тренировок пока не назначены.'));
-  fork.append(matchList(stage.matches, 'Даты и соперники появятся после жеребьёвки.'), details);
+  summary.textContent = (english ? 'Scrims' : 'Тренировки') + (stage.practice.length ? ' (' + stage.practice.length + ')' : '');
+  details.append(summary, matchList(stage.practice, (english ? 'No scrims scheduled yet.' : 'Даты тренировок пока не назначены.')));
+  fork.append(matchList(stage.matches, (english ? 'Dates and opponents will be announced after the draw.' : 'Даты и соперники появятся после жеребьёвки.')), details);
   section.append(heading, fork);
   document.getElementById('stages').append(section);
 }

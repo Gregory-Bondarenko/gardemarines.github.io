@@ -65,7 +65,7 @@ canvas {display:block;width:100%;height:auto;max-width:620px}
 .cup-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:4rem;padding-top:2rem}
 .cup-layout h2 {font-size:2rem}
 .cup-road {position:relative}
-.cup-road:before {content:"";position:absolute;left:0;top:5rem;bottom:0;width:1px;background:var(--accent);transform-origin:top;transform:scaleY(var(--journey,0));z-index:1}
+.cup-road:before {content:"";position:absolute;left:0;top:var(--start,5rem);height:var(--length,0);width:1px;background:var(--accent);transform-origin:top;transform:scaleY(var(--journey,0));z-index:1}
 .cup-stage {position:relative;border-left:1px solid var(--rule);padding:1.5rem 0 .75rem 1.5rem}
 .score-key {margin:.45rem 0 1.5rem;font-size:.9rem}
 .cup-stage:before {content:"";position:absolute;left:-4px;top:2.1rem;width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -204,3 +204,28 @@ a.result-row:hover .history-link {text-decoration:underline}
 @media(min-width:901px){
  .lost {background:linear-gradient(90deg,#141413dc,transparent 70%),linear-gradient(0deg,#141413,transparent 24%),url(/assets/images/aurora.webp) 61% center/cover no-repeat}
 }
+
+/* Language switch */
+nav .lang-btn {justify-content:center; min-width:44px; font-size:.8rem; letter-spacing:.06em; position:relative}
+.lang-btn::before {content:""; position:absolute; inset:6px 1px; border:1px solid #756340; border-radius:5px}
+.lang-btn:hover::before,.lang-btn:focus-visible::before {border-color:var(--accent)}
+@media(max-width:720px) {
+  .masthead nav {gap:clamp(.65rem,5vw,2rem)}
+  .calculator .masthead nav {gap:clamp(.4rem,2.4vw,1.1rem);font-size:clamp(.82rem,3.8vw,.94rem)}
+  .calculator .masthead .wordmark {gap:.15rem}
+}
+@media(max-width:380px) {
+  .calculator .wordmark span {display:none}
+}
+
+.cup-story {min-width:0}
+.cup-road .cup-stage:last-child {border-left-color:transparent}
+.post-cup {margin-top:2rem; padding:1.5rem 0 0; border-top:1px solid #85704b}
+.post-cup header {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}
+.post-cup time {color:var(--muted);font-size:.88rem}
+.post-match span {flex:1}
+.post-match span:first-child {text-align:right}
+.post-cup h2 {font-size:clamp(1.45rem,3vw,2rem)}
+.post-match {display:flex; align-items:center; gap:clamp(.65rem,3vw,2rem); margin:1rem 0 .45rem; font-size:clamp(1.25rem,3vw,2rem); font-weight:500}
+.post-match strong {font:600 clamp(2rem,4vw,3rem) var(--display); color:var(--accent)}
+.post-cup p:last-child {text-align:center; text-wrap:balance; color:var(--muted); font-size:.9rem}

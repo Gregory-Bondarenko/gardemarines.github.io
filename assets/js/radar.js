@@ -1,4 +1,5 @@
 (function(){
+  const english = document.documentElement.lang === 'en';
   const cv = document.getElementById('radarCanvas');
   if(!cv) return;
   const ctx = cv.getContext('2d');
@@ -203,8 +204,8 @@
     }
     dial.restore(); dial.font='600 15px Spectral, Georgia, serif';
     dial.fillStyle='#eac16e';dial.textAlign='center';dial.textBaseline='middle';
-    dial.fillText('С',0,-296);dial.fillText('Ю',0,296);
-    dial.fillText('З',-296,0);dial.fillText('В',296,0);
+    dial.fillText(english ? 'N' : 'С',0,-296);dial.fillText(english ? 'S' : 'Ю',0,296);
+    dial.fillText(english ? 'W' : 'З',-296,0);dial.fillText(english ? 'E' : 'В',296,0);
     dial.font='500 12px Golos, sans-serif';
     dial.fillStyle='#beaa81';
     for(let deg=30;deg<360;deg+=30){
