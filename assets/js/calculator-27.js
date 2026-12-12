@@ -61,7 +61,7 @@ function openExport(total, errors) {
   for (const c of order) {
     const group = roster.map(id => ships[id]).filter(ship => ship.c === c)
     if (!group.length) continue
-    lines.push('', names[c] + ' (' + group.length + ')')
+    lines.push('', names[c] + ' – ' + group.length)
     for (const ship of group) lines.push(ship.n + ' (' + ship.p + ')')
   }
 
