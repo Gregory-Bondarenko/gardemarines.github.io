@@ -49,6 +49,51 @@ function catalog() {
   if (active) $('list').querySelector('[data-ship="'+active+'"]')?.focus({preventScroll:true})
 }
 
+function openExport(total, errors) {
+  const draft = roster.length < 8 || errors.length > 0
+  const lines = [
+    'Winter Cup 27 | Гардемарины [GDM]',
+    draft ? 'Черновик состава' : 'Состав команды',
+    'Корабли: ' + roster.length + ' из 8',
+    'Очки: ' + total + ' из 132',
+    ...errors
+  ]
+  for (const c of order) {
+    const group = roster.map(id => ships[id]).filter(ship => ship.c === c)
+    if (!group.length) continue
+    lines.push('', names[c] + ' – ' + group.length)
+    for (const ship of group) lines.push(ship.n + ' (' + ship.p + ')')
+  }
+
+  $('export-text').value = lines.join('\n')
+  $('copy-status').textContent = ''
+  $('download').onclick = () => downloadRoster(draft)
+  $('export-dialog').showModal()
+}
+
+$('copy').onclick = async () => {
+  const field = $('export-text')
+  try {
+    await navigator.clipboard.writeText(field.value)
+    $('copy-status').textContent = 'Состав скопирован'
+  } catch {
+    field.focus()
+    field.select()
+    $('copy-status').textContent = 'Скопируйте выделенный текст вручную.'
+  }
+}
+
+function downloadRoster(draft) {
+  const file = new Blob(['\uFEFF', $('export-text').value.replace(/\n/g, '\r\n'), '\r\n'], {type:'text/plain;charset=utf-8'})
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(file)
+  link.download = 'GDM-Winter-Cup-27' + (draft ? '-draft' : '') + '.txt'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+}
+
 function render() {
   const total = roster.reduce((sum,id) => sum + ships[id].p,0)
   const counts = names.map((_,c) => roster.filter(i => ships[i].c===c).length)
@@ -65,6 +110,8 @@ function render() {
   $('budget').className = errors.length ? 'bad' : ''
   $('undo').disabled = !undoStack.length
   $('clear').disabled = !roster.length
+  $('save-roster').disabled = !roster.length
+  $('save-roster').onclick = () => openExport(total, errors)
   $('summary').innerHTML = `
     <div class="row balance"><div><strong>${total}</strong> из 132 очков</div><span>Осталось: ${Math.max(0,132-total)}</span></div>
     <progress aria-label="Очки состава" max="132" value="${total}" class="${total>132?'bad':''}"></progress>
