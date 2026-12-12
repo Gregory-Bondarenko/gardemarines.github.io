@@ -71,6 +71,25 @@ function openExport(total, errors) {
   $('export-dialog').showModal()
 }
 
+// Older browsers dispatch backdrop clicks to the dialog itself.
+const exportDialog = $('export-dialog')
+if (!('closedBy' in exportDialog)) {
+  let startedOutside = false
+  function onBackdrop(event) {
+    const rect = exportDialog.getBoundingClientRect()
+    return event.target === exportDialog &&
+      (event.clientX < rect.left || event.clientX >= rect.right ||
+       event.clientY < rect.top || event.clientY >= rect.bottom)
+  }
+  exportDialog.addEventListener('pointerdown', event => {
+    startedOutside = onBackdrop(event)
+  })
+  exportDialog.addEventListener('click', event => {
+    if (startedOutside && onBackdrop(event)) exportDialog.close()
+    startedOutside = false
+  })
+}
+
 $('copy').onclick = async () => {
   const field = $('export-text')
   try {
