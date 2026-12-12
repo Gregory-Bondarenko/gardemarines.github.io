@@ -1,4 +1,4 @@
-const sectionLinks = Array.from(document.querySelectorAll('.masthead nav a'));
+const sectionLinks = Array.from(document.querySelectorAll('.masthead nav a[href*="#"]'));
 const sections = sectionLinks.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.masthead');
 function updateNavigation() {
@@ -19,3 +19,10 @@ addEventListener('scroll', updateNavigation, {passive:true});
 addEventListener('resize', updateNavigation);
 addEventListener('load', updateNavigation);
 updateNavigation();
+
+const languageLink = document.querySelector('.lang-btn')
+function syncLanguageLink() {
+  languageLink.hash = location.hash
+}
+addEventListener('hashchange', syncLanguageLink)
+syncLanguageLink()

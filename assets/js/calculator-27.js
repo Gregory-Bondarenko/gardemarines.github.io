@@ -3,7 +3,54 @@ const groups=[
 'Gouden Leeuw:23|Brisbane:22|Brisbane B:22|Defence:21|Des Moines:21|Worcester:21|Minotaur:20|Hindenburg:19|Smolensk:19|Venezia:19|Stalingrad:18|Alaska:17|Alaska B:17|Napoli:17|Napoli B:17|Puerto Rico:17|Austin:16|Castilla:16|Henri IV:16|Marseille:16|San Martín:16|Gibraltar:15|Hildebrand:15|Jinan:15|Yoshino:14|Colbert:13|Sevastopol:12|Zao:11',
 'Louisiana:23|Aki:22|Aki SE 25:22|Rhode Island:22|Rhode Island B:22|Incomparable:21|Incomparable SE 25:21|Preussen:21|Ruggiero di Lauria:21|Ohio:20|BA Montana:19|Conqueror:19|Shikishima:19|St. Vincent:19|Thunderer:19|Yamato:19|Vermont:18|C. Colombo:17|Montana:16|Slava:16|Kremlin:15|Mecklenburg:14|Mecklenburg Golden:14|Bourgogne:13|Schlieffen:12|Großer Kurfürst:10|Libertad:14',
 'Graf Zeppelin:7|Graf Zeppelin B:7|Indomitable:7|Theseus:7|Chkalov:6|AL Formidable:5|Implacable:4|Kaga:4|Saipan:4|Shōkaku:4|Enterprise:3|Lexington:3|August von Parseval:2|Pobeda:1']
-const $=id=>document.getElementById(id), names=['Эсминцы','Крейсеры','Линкоры','Авианосцы']
+const $ = id => document.getElementById(id)
+const english = document.documentElement.lang === 'en'
+const names = english ? ['Destroyers','Cruisers','Battleships','Carriers'] : ['Эсминцы','Крейсеры','Линкоры','Авианосцы']
+const ui = english ? {
+  banned: 'Banned',
+  add: 'Add',
+  title: 'Winter Cup 27 | Gardemarines [GDM]',
+  draft: 'Draft lineup',
+  team: 'Team lineup',
+  ships: 'Ships: ',
+  points: 'Points: ',
+  of: ' of ',
+  copied: 'Lineup copied',
+  manual: 'Copy the selected text manually.',
+  over: 'Over the point limit by ',
+  carrier: 'Only one aircraft carrier is allowed.',
+  required: 'Change your lineup. Missing classes: ',
+  libertad: 'Libertad is banned.',
+  lineup: 'Lineup ',
+  ascending: 'Points, low to high',
+  descending: 'Points, high to low',
+  cost: 'points',
+  remaining: 'Remaining',
+  budget: 'Lineup points',
+  remove: 'Remove'
+} : {
+  banned: 'Запрещён',
+  add: 'Добавить',
+  title: 'Winter Cup 27 | Гардемарины [GDM]',
+  draft: 'Черновик состава',
+  team: 'Состав команды',
+  ships: 'Корабли: ',
+  points: 'Очки: ',
+  of: ' из ',
+  copied: 'Состав скопирован',
+  manual: 'Скопируйте выделенный текст вручную.',
+  over: 'Превышен лимит очков: +',
+  carrier: 'Допускается только один авианосец',
+  required: 'Нужна замена. В состав должны войти: ',
+  libertad: 'Libertad запрещён',
+  lineup: 'Состав ',
+  ascending: 'Очки по возрастанию',
+  descending: 'Очки по убыванию',
+  cost: 'очки',
+  remaining: 'Осталось',
+  budget: 'Очки состава',
+  remove: 'Убрать'
+}
 // Class ids also index the saved catalog. Only change the display order.
 const order = [3,0,1,2]
 const paths = [
@@ -38,13 +85,13 @@ function catalog() {
   const filter = Number($('category').value)
   const rows = ships.map((s,i) => ({...s,i})).filter(s => filter === -1 || filter === s.c)
   rows.sort((a,b) => ascending ? a.p-b.p : b.p-a.p)
-  $('count').textContent = rows.length + ' из ' + ships.length
+  $('count').textContent = rows.length + ui.of + ships.length
   const active = document.activeElement?.dataset.ship
   $('list').innerHTML = rows.map(s => {
     const n = roster.filter(i => i === s.i).length
     const banned = s.n === 'Libertad'
-    return `<button class="ship" data-ship="${s.i}" ${roster.length===8 || banned ? 'disabled' : ''} aria-label="${banned?'Запрещён':'Добавить'} ${s.n}, ${names[s.c]}, очки: ${s.p}">
-      ${cls[s.c]}<span>${s.n}${n ? ' <em>×'+n+'</em>' : ''}${banned ? ' <small>Запрещён</small>' : ''}</span><b>${s.p}</b><i aria-hidden="true" class="${banned?'':'plus'}"></i></button>`
+    return `<button class="ship" data-ship="${s.i}" ${roster.length===8 || banned ? 'disabled' : ''} aria-label="${banned?ui.banned:ui.add} ${s.n}, ${names[s.c]}, ${ui.cost}: ${s.p}">
+      ${cls[s.c]}<span>${s.n}${n ? ' <em>×'+n+'</em>' : ''}${banned ? ` <small>${ui.banned}</small>` : ''}</span><b>${s.p}</b><i aria-hidden="true" class="${banned?'':'plus'}"></i></button>`
   }).join('')
   if (active) $('list').querySelector('[data-ship="'+active+'"]')?.focus({preventScroll:true})
 }
@@ -52,10 +99,10 @@ function catalog() {
 function openExport(total, errors) {
   const draft = roster.length < 8 || errors.length > 0
   const lines = [
-    'Winter Cup 27 | Гардемарины [GDM]',
-    draft ? 'Черновик состава' : 'Состав команды',
-    'Корабли: ' + roster.length + ' из 8',
-    'Очки: ' + total + ' из 132',
+    ui.title,
+    draft ? ui.draft : ui.team,
+    ui.ships + roster.length + ui.of + '8',
+    ui.points + total + ui.of + '132',
     ...errors
   ]
   for (const c of order) {
@@ -94,11 +141,11 @@ $('copy').onclick = async () => {
   const field = $('export-text')
   try {
     await navigator.clipboard.writeText(field.value)
-    $('copy-status').textContent = 'Состав скопирован'
+    $('copy-status').textContent = ui.copied
   } catch {
     field.focus()
     field.select()
-    $('copy-status').textContent = 'Скопируйте выделенный текст вручную.'
+    $('copy-status').textContent = ui.manual
   }
 }
 
@@ -116,14 +163,14 @@ function downloadRoster(draft) {
 function render() {
   const total = roster.reduce((sum,id) => sum + ships[id].p,0)
   const counts = names.map((_,c) => roster.filter(i => ships[i].c===c).length)
-  const missing = ['эсминец','крейсер','линкор','авианосец'].filter((_,i) => !counts[i])
+  const missing = (english ? ['destroyer','cruiser','battleship','aircraft carrier'] : ['эсминец','крейсер','линкор','авианосец']).filter((_,i) => !counts[i])
   const errors = []
-  if (total > 132) errors.push('Превышен лимит очков: +'+(total-132))
-  if (counts[3] > 1) errors.push('Допускается только один авианосец')
-  if (missing.length > 8-roster.length) errors.push('Нужна замена. В состав должны войти: '+missing.join(', '))
-  if (roster.some(i => ships[i].n==='Libertad')) errors.push('Libertad запрещён')
-  $('heading').textContent = 'Состав '+roster.length+' из 8'
-  $('jump').textContent = 'Состав '+roster.length+'/8'
+  if (total > 132) errors.push(ui.over+(total-132))
+  if (counts[3] > 1) errors.push(ui.carrier)
+  if (missing.length > 8-roster.length) errors.push(ui.required+missing.join(', '))
+  if (roster.some(i => ships[i].n==='Libertad')) errors.push(ui.libertad)
+  $('heading').textContent = ui.lineup+roster.length+ui.of + '8'
+  $('jump').textContent = ui.lineup+roster.length+'/8'
   $('budget').textContent = total+' / 132'
   $('jump').classList.toggle('warning',!!errors.length)
   $('budget').className = errors.length ? 'bad' : ''
@@ -132,15 +179,15 @@ function render() {
   $('save-roster').disabled = !roster.length
   $('save-roster').onclick = () => openExport(total, errors)
   $('summary').innerHTML = `
-    <div class="row balance"><div><strong>${total}</strong> из 132 очков</div><span>Осталось: ${Math.max(0,132-total)}</span></div>
-    <progress aria-label="Очки состава" max="132" value="${total}" class="${total>132?'bad':''}"></progress>
+    <div class="row balance"><div><strong>${total}</strong>${ui.of}132 ${ui.cost}</div><span>${ui.remaining}: ${Math.max(0,132-total)}</span></div>
+    <progress aria-label="${ui.budget}" max="132" value="${total}" class="${total>132?'bad':''}"></progress>
     <div id="checks">${order.map(i=>`<span class="${i===3&&counts[i]>1?'bad':counts[i]?'met':''}">${cls[i]}${names[i]} <b>${counts[i]}</b></span>`).join('')}</div>
     ${errors.length ? '<div role="alert" id="status" class="bad">'+errors.join('<br>')+'</div>' : ''}`
   $('roster').innerHTML = roster.map((id,i)=>({id,i,rank:order.indexOf(ships[id].c)}))
     .sort((a,b)=>a.rank-b.rank)
     .map(({id,i,rank},pos,sorted)=>{
     const s = ships[id]
-    return `<div class="slot${pos && rank!==sorted[pos-1].rank ? ' group-start' : ''}">${cls[s.c]}<span>${s.n}</span><b>${s.p}</b><button aria-label="Убрать ${s.n}" data-index="${i}"><i class="plus" aria-hidden="true"></i></button></div>`
+    return `<div class="slot${pos && rank!==sorted[pos-1].rank ? ' group-start' : ''}">${cls[s.c]}<span>${s.n}</span><b>${s.p}</b><button aria-label="${ui.remove} ${s.n}" data-index="${i}"><i class="plus" aria-hidden="true"></i></button></div>`
   }).join('')
   catalog()
 }
@@ -161,7 +208,7 @@ $('category').onchange = () => { catalog(); $('list').scrollTop=0 }
 $('price').onclick = () => {
   ascending = !ascending
   $('price').classList.toggle('ascending',ascending)
-  $('price').setAttribute('aria-label',ascending ? 'Очки по возрастанию' : 'Очки по убыванию')
+  $('price').setAttribute('aria-label',ascending ? ui.ascending : ui.descending)
   $('category').onchange()
 }
 
@@ -171,7 +218,7 @@ $('costs').innerHTML = Array.from({length:Math.max(...columns.map(col=>col.lengt
   '<tr>'+columns.map(col=>{
     const s = col[i]
     if (!s) return '<td></td>'
-    return `<td><div><span>${s.n}</span><b>${s.n==='Libertad'?'Запрещён':s.p}</b></div></td>`
+    return `<td><div><span>${s.n}</span><b>${s.n==='Libertad'?ui.banned:s.p}</b></div></td>`
   }).join('')+'</tr>'
 ).join('')
 
