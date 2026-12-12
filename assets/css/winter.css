@@ -10,6 +10,29 @@
 @media(max-width:720px){.winter {padding-block:1.35rem 3rem}.winter .cup-heading {gap:1.6rem}.schedule {margin-top:2rem}}
 .calc-head {margin:1rem 0 2rem;align-items:center}
 .calc-head h1 {font-size:clamp(1.9rem,3.8vw,3rem)}
+#save-roster, .export-buttons button {
+  min-height:48px; border:1px solid var(--accent); color:var(--accent); font-weight:600;
+}
+#save-roster {width:100%; margin-top:1rem}
+#save-roster:enabled:hover, #export-dialog .export-buttons button:enabled:hover, #copy {background:var(--accent); color:var(--base)}
+#export-dialog #copy:enabled:hover {background:var(--paper)}
+#export-dialog {
+  margin:auto; width:min(28rem, 92vw); max-height:92dvh; padding:clamp(1rem,4vw,1.6rem);
+  background:var(--panel); color:var(--paper); border:1px solid var(--rule);
+}
+#export-dialog::backdrop {background:rgba(0,0,0,.72)}
+#export-dialog .row {gap:.25rem; flex-wrap:nowrap}
+#export-dialog h2 {font-size:clamp(1.25rem,5vw,1.6rem)}
+#export-dialog form button {display:grid; place-items:center; min-width:44px}
+#export-text {
+  display:block; width:100%; height:clamp(6rem,43dvh,23rem); margin:.7rem 0 1rem;
+  padding:.8rem; background:var(--base); color:var(--paper); border:1px solid var(--rule);
+  font:400 1rem/1.45 var(--body); resize:none;
+}
+.export-buttons {display:grid; grid-template-columns:1fr 1fr; gap:.65rem}
+#copy-status:not(:empty) {margin-top:.7rem; color:var(--accent)}
+@media(max-width:380px){.export-buttons {grid-template-columns:1fr}}
+#export-dialog + .actions {margin-top:.4rem}
 .calc {color-scheme:dark;font-variant-numeric:tabular-nums}
 .calc button,.calc select {
   font:inherit;color:inherit;background:transparent;border:0;min-height:44px;min-width:0;
