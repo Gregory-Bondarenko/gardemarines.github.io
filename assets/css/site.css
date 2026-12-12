@@ -1,5 +1,5 @@
-@font-face {font-family:Spectral;src:url(fonts/spectral-600.woff2);font-weight:600;font-display:swap}
-@font-face {font-family:Golos;src:url(fonts/golos-text-var.woff2);font-weight:400 600;font-display:swap}
+@font-face {font-family:Spectral;src:url(/assets/fonts/spectral-600.woff2);font-weight:600;font-display:swap}
+@font-face {font-family:Golos;src:url(/assets/fonts/golos-text-var.woff2);font-weight:400 600;font-display:swap}
 :root {
   --base:#141413; --panel:#1b1b19; --paper:#f7f4eb; --accent:#eac16e; --muted:#bbb8ae; --rule:#393834;
   --body:Golos,system-ui,sans-serif; --display:Spectral,Georgia,serif;
@@ -27,7 +27,7 @@ a:hover,summary:hover {color:var(--paper)}
 .wordmark span,nav a[aria-current],nav a:hover {color:var(--accent)}
 .wordmark img,.club-crest {mix-blend-mode:screen}
 nav {gap:clamp(1.3rem,3vw,3rem);font-size:.94rem}
-.opening {background:var(--shade),url(aurora.webp) 50% center/cover no-repeat;isolation:isolate}
+.opening {background:var(--shade),url(/assets/images/aurora.webp) 50% center/cover no-repeat;isolation:isolate}
 .opening-copy {min-height:clamp(240px,33.333vw,720px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem}
 .club-crest {width:clamp(110px,11vw,178px);aspect-ratio:1;border-radius:50%}
 .opening h1,.cup-heading h1 {font-size:clamp(2rem,5.25vw,6rem);letter-spacing:-.025em}
@@ -88,7 +88,7 @@ canvas {display:block;width:100%;height:auto;max-width:620px}
  html {scroll-padding-top:6.5rem}
  .masthead-inner {flex-direction:column;padding-top:.45rem}
  nav {width:100%;gap:.3rem}
- .opening {background:linear-gradient(0deg,var(--base) 32%,transparent 52%),url(aurora.webp) 89% top/auto 68% no-repeat}
+ .opening {background:linear-gradient(0deg,var(--base) 32%,transparent 52%),url(/assets/images/aurora.webp) 89% top/auto 68% no-repeat}
  .opening-copy {min-height:420px;justify-content:flex-end;gap:.45rem;padding-bottom:1rem}
  .opening h1 {font-size:clamp(2.2rem,10vw,3.8rem)}
  .club-crest {width:90px}
@@ -136,7 +136,7 @@ canvas {display:block;width:100%;height:auto;max-width:620px}
 
 
 @media(max-width:720px){
- .opening {background:linear-gradient(to bottom,transparent 44vw,var(--base) 51vw),url(aurora.webp) right top/153vw auto no-repeat}
+ .opening {background:linear-gradient(to bottom,transparent 44vw,var(--base) 51vw),url(/assets/images/aurora.webp) right top/153vw auto no-repeat}
  .opening-copy {min-height:0;padding-top:51vw}
  .club-crest {width:75px}
 }
@@ -173,7 +173,7 @@ a.result-row:hover .history-link {text-decoration:underline}
 .roster-layout .roster-copy p {margin:0;font-size:clamp(.95rem,2vw,1.25rem)}
 .roster-section {background:var(--base);padding:0 0 2rem}
 .scope {position:relative;isolation:isolate;display:grid;place-items:center;margin-top:1rem}
-.scope::before {content:"";position:absolute;inset:0;z-index:-1;background:url(chart.svg) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.scope::before {content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/images/chart.svg) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
 #radarCanvas {max-width:660px;background:radial-gradient(circle,#141413 60%,transparent 70%)}
 @media(max-width:720px){
  .roster-layout .roster-copy {align-items:center;justify-content:center;flex-direction:column}
@@ -190,7 +190,7 @@ a.result-row:hover .history-link {text-decoration:underline}
 .foot a:first-child {margin-right:auto;color:var(--paper)}
 .foot a:hover {color:var(--accent)}
 .info a {overflow-wrap:anywhere}
-.lost {display:grid;align-items:center;min-height:calc(100svh - 150px);background:var(--shade),url(/aurora.webp) 62% center/cover no-repeat}
+.lost {display:grid;align-items:center;min-height:calc(100svh - 150px);background:var(--shade),url(/assets/images/aurora.webp) 62% center/cover no-repeat}
 .lost h1 {font-size:clamp(2rem,5vw,5rem);margin:.65rem 0 1rem}
 .lost p:first-child {color:var(--accent);font-weight:500;letter-spacing:.08em}
 .lost p {max-width:31ch}
@@ -198,9 +198,9 @@ a.result-row:hover .history-link {text-decoration:underline}
 .lost a:first-child {background:var(--accent);padding:0 1.2rem;border-radius:4px;color:var(--base);text-decoration:none}
 .lost a:first-child:hover {background:var(--paper)}
 @media(max-width:900px){
- .lost {min-height:calc(100svh - 172px);padding:52vw 0 2rem;align-items:start;background:linear-gradient(transparent 43vw,var(--base) 51vw),url(/aurora.webp) right top/153vw auto no-repeat}
+ .lost {min-height:calc(100svh - 172px);padding:52vw 0 2rem;align-items:start;background:linear-gradient(transparent 43vw,var(--base) 51vw),url(/assets/images/aurora.webp) right top/153vw auto no-repeat}
 }
 @media(min-width:901px){.lost {background-size:auto,100% auto;background-position:center,center}}
 @media(min-width:901px){
- .lost {background:linear-gradient(90deg,#141413dc,transparent 70%),linear-gradient(0deg,#141413,transparent 24%),url(/aurora.webp) 61% center/cover no-repeat}
+ .lost {background:linear-gradient(90deg,#141413dc,transparent 70%),linear-gradient(0deg,#141413,transparent 24%),url(/assets/images/aurora.webp) 61% center/cover no-repeat}
 }

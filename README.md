@@ -12,14 +12,17 @@
 
 | Раздел | Где менять | Что хранится |
 | --- | --- | --- |
-| Главная | [index.html](index.html) | Результаты по сезонам, массив `PLAYERS` и отрисовка радара на Canvas |
+| Главная | [index.html](index.html) | Результаты по сезонам и разделы главной страницы |
+| Состав | [radar.js](assets/js/radar.js) | Массив `PLAYERS` и отрисовка радара на Canvas |
 | Risers Cup 26 | [История турнира](tournaments/risers-cup-26/index.html) | Этапы, матчи и тренировки |
-| Winter Cup 27 | [Страница турнира](tournaments/winter-cup-27/index.html), [schedule-27.js](schedule-27.js) | Расписание и результаты |
-| Калькулятор | [Интерфейс и правила](tournaments/winter-cup-27/calculator/index.html), [calculator-27.js](calculator-27.js) | Каталог кораблей, стоимость, проверка ограничений и сохранение состава |
+| Winter Cup 27 | [Страница турнира](tournaments/winter-cup-27/index.html), [schedule-27.js](assets/js/schedule-27.js) | Расписание и результаты |
+| Калькулятор | [Интерфейс и правила](tournaments/winter-cup-27/calculator/index.html), [calculator-27.js](assets/js/calculator-27.js) | Каталог кораблей, стоимость, проверка ограничений и сохранение состава |
 | О сайте | [privacy/index.html](privacy/index.html) | Дата состава, локальное хранение, источники и контакт разработчика |
 | Ошибка 404 | [404.html](404.html) | Возврат на главную с неизвестного адреса |
 
-Общие стили лежат в [site.css](site.css), стили Winter Cup в [winter.css](winter.css). Шрифты Golos Text и Spectral загружаются из [fonts](fonts/).
+В `assets/` собраны изображения (`images/`), шрифты (`fonts/`), стили (`css/`) и скрипты (`js/`). [navigation.js](assets/js/navigation.js) подсвечивает текущий раздел главной при прокрутке.
+
+Общие стили лежат в [site.css](assets/css/site.css), стили Winter Cup в [winter.css](assets/css/winter.css). Шрифты Golos Text и Spectral загружаются из [fonts](assets/fonts/).
 
 ## Как запустить
 
@@ -41,7 +44,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ### Расписание Winter Cup 27
 
-В [schedule-27.js](schedule-27.js) этапы идут в порядке проведения. Турнирные матчи добавляйте в `matches`, тренировки в `practice`. Пример записи с условным соперником для любого из этих массивов.
+В [schedule-27.js](assets/js/schedule-27.js) этапы идут в порядке проведения. Турнирные матчи добавляйте в `matches`, тренировки в `practice`. Пример записи с условным соперником для любого из этих массивов.
 
 ```js
 { date: "15.01.2027", opponent: "Команда А", result: "19:00 МСК" }
@@ -75,6 +78,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## Материалы и связь
 
-Панорама создана на основе [фотографии «Авроры» 1903 года](https://commons.wikimedia.org/wiki/File:Aurora_1903.jpg). Лицензии шрифтов [Golos Text](fonts/Golos-OFL.txt) и [Spectral](fonts/Spectral-OFL.txt) хранятся рядом с файлами шрифтов.
+Панорама создана на основе [фотографии «Авроры» 1903 года](https://commons.wikimedia.org/wiki/File:Aurora_1903.jpg). Лицензии шрифтов [Golos Text](assets/fonts/Golos-OFL.txt) и [Spectral](assets/fonts/Spectral-OFL.txt) хранятся рядом с файлами шрифтов.
 
 Разработчик сайта в Telegram · [@Bondarenko_Gregory](https://t.me/Bondarenko_Gregory)
