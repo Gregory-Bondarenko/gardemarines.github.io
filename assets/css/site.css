@@ -227,28 +227,22 @@ nav .lang-btn {justify-content:center; min-width:44px; font-size:.8rem; letter-s
 .post-cup p:last-child {text-align:center; text-wrap:balance; color:var(--muted); font-size:.9rem}
 
 .about {max-width:1020px}
-.fleet-story {display:grid;grid-template-columns:1fr 33%;gap:7%;align-items:start;margin-bottom:3rem}
+.fleet-story {display:grid;grid-template-columns:1fr 50%;gap:5%;align-items:start;margin-bottom:3rem}
+.fleet-archive {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fleet-archive figure:first-child>a {display:block;overflow:hidden}
 .about h1 {font-size:clamp(2.5rem,5vw,4rem)}
 .about h2,.site-notes h3 {font-size:1.55rem;margin-top:1.8rem}
 .about p {margin-top:1rem;line-height:1.7;overflow-wrap:anywhere}
-.fleet-story img {width:100%;height:auto;display:block}
+.fleet-story img {width:100%;height:auto;aspect-ratio:525/821;object-fit:cover;display:block}
+.fleet-archive figure:first-child img {transform:scale(1.16)}
 .fleet-story figcaption {margin-top:.65rem;font-size:.83rem}
 .fleet-story figcaption a {color:var(--muted);text-decoration:none}
 .fleet-story figcaption a:hover {color:var(--accent)}
-.rank-example {display:flex;align-items:center;gap:1.2rem;margin-top:1.2rem}
-.rank-example img {width:min(38%,175px)}
-.rank-example figcaption {margin:0;max-width:29ch}
-.fleet-results {margin-top:.65rem}
-.fleet-results li {display:grid;grid-template-columns:4ch 1fr auto;gap:1.1rem;align-items:center;border-bottom:1px solid var(--rule);padding:.55rem 0;font-variant-numeric:tabular-nums;color:var(--muted)}
-.fleet-results a {color:var(--paper);text-decoration:none}
-.fleet-results a:hover,.fleet-results span {color:var(--accent)}
 .site-notes {border-block:1px solid var(--rule)}
 .site-notes summary {padding:1.1rem 0}
 .site-notes[open] {padding-bottom:1.5rem}
 .site-notes p {max-width:72ch}
-@media(max-width:720px){
-  .fleet-story {display:flex;flex-direction:column;gap:0;margin-bottom:2rem}
-  .story-copy {display:contents}
-  .story-copy h1,.story-copy p:first-of-type,.rank-example {order:-2}
-  .fleet-story .archive-photo {order:-1;width:min(100%,320px);margin:1.5rem auto 0}
+@media(max-width:900px){
+  .fleet-story {display:block;margin-bottom:2rem}
+  .fleet-archive {max-width:580px;margin:1.75rem auto 0;gap:.75rem}
 }
