@@ -61,6 +61,27 @@ const paths = [
 ]
 const cls=paths.map((path,i)=>'<svg class="symbol" viewBox="0 0 30 20" role="img" aria-label="'+names[i]+'"><title>'+names[i]+'</title><path fill="currentColor" d="'+path+'"/></svg>')
 const ships=groups.flatMap((g,c)=>g.split('|').map(v=>{let [n,p]=v.split(':');return {n,p:+p,c}}))
+// Keep raw IDs stable for saved lineups. Only group equivalent editions.
+const catalogRows = []
+const rowById = []
+for (const [id, ship] of ships.entries()) {
+  const base = ship.n === 'Sharki' ? 'Z-52' : ship.n.replace(/ (?:B|CE|SE 25|Golden)$/, '')
+  const baseId = ships.findIndex(s => s.n === base && s.c === ship.c && s.p === ship.p)
+  const i = baseId < 0 ? id : baseId
+  if (!rowById[i]) {
+    rowById[i] = {...ships[i], i, variants: []}
+    catalogRows.push(rowById[i])
+  }
+  rowById[id] = rowById[i]
+  if (id !== i) rowById[i].variants.push(ship.n)
+}
+
+function shipLabel(row, html = false) {
+  if (!row.variants.length) return row.n
+  const extra = '(' + row.variants.join(', ') + ')'
+  return row.n + (html ? ' <span class="edition">' + extra + '</span>' : ' ' + extra)
+}
+
 const key = 'wc27-roster-v2'
 const undoStack = []
 let roster = []
@@ -83,15 +104,15 @@ function update(next, remember = true) {
 
 function catalog() {
   const filter = Number($('category').value)
-  const rows = ships.map((s,i) => ({...s,i})).filter(s => filter === -1 || filter === s.c)
+  const rows = catalogRows.filter(s => filter === -1 || filter === s.c)
   rows.sort((a,b) => ascending ? a.p-b.p : b.p-a.p)
-  $('count').textContent = rows.length + ui.of + ships.length
+  $('count').textContent = rows.length + ui.of + catalogRows.length
   const active = document.activeElement?.dataset.ship
   $('list').innerHTML = rows.map(s => {
-    const n = roster.filter(i => i === s.i).length
+    const n = roster.filter(i => rowById[i] === s).length
     const banned = s.n === 'Libertad'
-    return `<button class="ship" data-ship="${s.i}" ${roster.length===8 || banned ? 'disabled' : ''} aria-label="${banned?ui.banned:ui.add} ${s.n}, ${names[s.c]}, ${ui.cost}: ${s.p}">
-      ${cls[s.c]}<span>${s.n}${n ? ' <em>×'+n+'</em>' : ''}${banned ? ` <small>${ui.banned}</small>` : ''}</span><b>${s.p}</b><i aria-hidden="true" class="${banned?'':'plus'}"></i></button>`
+    return `<button class="ship" data-ship="${s.i}" ${roster.length===8 || banned ? 'disabled' : ''} aria-label="${banned?ui.banned:ui.add} ${shipLabel(s)}, ${names[s.c]}, ${ui.cost}: ${s.p}">
+      ${cls[s.c]}<span>${shipLabel(s,true)}${n ? ' <em>×'+n+'</em>' : ''}${banned ? ` <small>${ui.banned}</small>` : ''}</span><b>${s.p}</b><i aria-hidden="true" class="${banned?'':'plus'}"></i></button>`
   }).join('')
   if (active) $('list').querySelector('[data-ship="'+active+'"]')?.focus({preventScroll:true})
 }
@@ -106,10 +127,10 @@ function openExport(total, errors) {
     ...errors
   ]
   for (const c of order) {
-    const group = roster.map(id => ships[id]).filter(ship => ship.c === c)
+    const group = roster.map(id => rowById[id]).filter(ship => ship.c === c)
     if (!group.length) continue
     lines.push('', names[c] + ' – ' + group.length)
-    for (const ship of group) lines.push(ship.n + ' (' + ship.p + ')')
+    for (const ship of group) lines.push(shipLabel(ship) + ' (' + ship.p + ')')
   }
 
   $('export-text').value = lines.join('\n')
@@ -186,8 +207,8 @@ function render() {
   $('roster').innerHTML = roster.map((id,i)=>({id,i,rank:order.indexOf(ships[id].c)}))
     .sort((a,b)=>a.rank-b.rank)
     .map(({id,i,rank},pos,sorted)=>{
-    const s = ships[id]
-    return `<div class="slot${pos && rank!==sorted[pos-1].rank ? ' group-start' : ''}">${cls[s.c]}<span>${s.n}</span><b>${s.p}</b><button aria-label="${ui.remove} ${s.n}" data-index="${i}"><i class="plus" aria-hidden="true"></i></button></div>`
+    const s = rowById[id]
+    return `<div class="slot${pos && rank!==sorted[pos-1].rank ? ' group-start' : ''}">${cls[s.c]}<span>${shipLabel(s,true)}</span><b>${s.p}</b><button aria-label="${ui.remove} ${shipLabel(s)}" data-index="${i}"><i class="plus" aria-hidden="true"></i></button></div>`
   }).join('')
   catalog()
 }
@@ -212,13 +233,13 @@ $('price').onclick = () => {
   $('category').onchange()
 }
 
-const columns = names.map((_,c) => ships.filter(s => s.c===c).sort((a,b)=>b.p-a.p))
+const columns = names.map((_,c) => catalogRows.filter(s => s.c===c).sort((a,b)=>b.p-a.p))
 $('classes').innerHTML = names.map(n=>'<th scope="col">'+n+'</th>').join('')
 $('costs').innerHTML = Array.from({length:Math.max(...columns.map(col=>col.length))},(_,i)=>
   '<tr>'+columns.map(col=>{
     const s = col[i]
     if (!s) return '<td></td>'
-    return `<td><div><span>${s.n}</span><b>${s.n==='Libertad'?ui.banned:s.p}</b></div></td>`
+    return `<td><div><span>${shipLabel(s,true)}</span><b>${s.n==='Libertad'?ui.banned:s.p}</b></div></td>`
   }).join('')+'</tr>'
 ).join('')
 
