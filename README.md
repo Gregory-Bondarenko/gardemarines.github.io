@@ -17,7 +17,7 @@
 | Risers Cup 26 | [История турнира](tournaments/risers-cup-26/index.html) | Этапы, матчи и тренировки |
 | Winter Cup 27 | [Страница турнира](tournaments/winter-cup-27/index.html), [schedule-27.js](assets/js/schedule-27.js) | Расписание и результаты |
 | Калькулятор | [Интерфейс и правила](tournaments/winter-cup-27/calculator/index.html), [calculator-27.js](assets/js/calculator-27.js) | Каталог кораблей, стоимость, проверка ограничений и сохранение состава |
-| О сайте | [privacy/index.html](privacy/index.html) | Дата состава, локальное хранение, источники и контакт разработчика |
+| О нас | [about/index.html](about/index.html) | История флота, дата состава, локальное хранение, источники и контакт разработчика |
 | Ошибка 404 | [404.html](404.html) | Возврат на главную с неизвестного адреса |
 
 В `assets/` собраны изображения (`images/`), шрифты (`fonts/`), стили (`css/`) и скрипты (`js/`). [navigation.js](assets/js/navigation.js) подсвечивает текущий раздел главной при прокрутке.
@@ -47,7 +47,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ### Состав флота
 
 1. Сверьте ники в `PLAYERS` с игровым списком. При замене игрока измените поле `nick` в соответствующей записи.
-2. Обновите число участников на главной и дату состава в `privacy/index.html`. В элементе `time` поменяйте и текст, и атрибут `datetime`.
+2. Обновите число участников на главной и дату состава в `about/index.html`. В элементе `time` поменяйте и текст, и атрибут `datetime`.
 3. Проверьте полный цикл радара на телефоне и компьютере. Особенно внимательно посмотрите на длинные ники у границ круга.
 
 ### Расписание Winter Cup 27
@@ -84,7 +84,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Изменения проходят через отдельную ветку и pull request в `main`. После согласования и слияния проверьте публикацию GitHub Pages на [gardemarines.ru](https://gardemarines.ru/), [robots.txt](https://gardemarines.ru/robots.txt) и [карту сайта](https://gardemarines.ru/sitemap.xml).
 
-Сохраните `CNAME`, `.nojekyll` и файлы подтверждения прав Google и Яндекса. Старые адреса `archive.html`, `winter-cup-27.html`, `calculator-27.html` и `privacy.html` перенаправляют посетителей на новые страницы через `meta refresh`.
+Сохраните `CNAME`, `.nojekyll` и файлы подтверждения прав Google и Яндекса. Старые адреса `archive.html`, `winter-cup-27.html`, `calculator-27.html`, `privacy.html`, `/privacy/` и `/en/privacy/` перенаправляют посетителей на новые страницы через `meta refresh`.
 
 Для проверки 404 откройте несуществующий адрес на опубликованном сайте. Локальный сервер Python по умолчанию показывает собственную ошибку, поэтому вёрстку удобнее смотреть по адресу [/404.html](http://127.0.0.1:8000/404.html).
 

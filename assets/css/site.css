@@ -179,9 +179,6 @@ a.result-row:hover .history-link {text-decoration:underline}
  .roster-layout .roster-copy {align-items:center;justify-content:center;flex-direction:column}
  .scope {margin-inline:-3vw}
 }
-.info {max-width:760px}
-.info h2 {font-size:1.55rem;margin-top:2rem}
-.info p {margin-top:1rem;line-height:1.7}
 .footer-inner {flex-wrap:wrap;gap:.45rem 1rem;padding-block:.75rem}
 @media(max-width:600px){.footer-inner .wordmark{order:3;flex-basis:100%}}
 
@@ -189,7 +186,6 @@ a.result-row:hover .history-link {text-decoration:underline}
 .foot a {display:flex;align-items:center;color:var(--muted);text-decoration:none;min-height:44px}
 .foot a:first-child {margin-right:auto;color:var(--paper)}
 .foot a:hover {color:var(--accent)}
-.info a {overflow-wrap:anywhere}
 .lost {display:grid;align-items:center;min-height:calc(100svh - 150px);background:var(--shade),url(/assets/images/aurora.webp) 62% center/cover no-repeat}
 .lost h1 {font-size:clamp(2rem,5vw,5rem);margin:.65rem 0 1rem}
 .lost p:first-child {color:var(--accent);font-weight:500;letter-spacing:.08em}
@@ -229,3 +225,23 @@ nav .lang-btn {justify-content:center; min-width:44px; font-size:.8rem; letter-s
 .post-match {display:flex; align-items:center; gap:clamp(.65rem,3vw,2rem); margin:1rem 0 .45rem; font-size:clamp(1.25rem,3vw,2rem); font-weight:500}
 .post-match strong {font:600 clamp(2rem,4vw,3rem) var(--display); color:var(--accent)}
 .post-cup p:last-child {text-align:center; text-wrap:balance; color:var(--muted); font-size:.9rem}
+
+.about {max-width:1020px}
+.fleet-story {display:grid;grid-template-columns:1fr 33%;gap:7%;align-items:start;margin-bottom:3rem}
+.about h1 {font-size:clamp(2.5rem,5vw,4rem)}
+.about h2,.site-notes h3 {font-size:1.55rem;margin-top:1.8rem}
+.about p {margin-top:1rem;line-height:1.7;overflow-wrap:anywhere}
+.fleet-story img {width:100%;height:auto;display:block}
+.fleet-story figcaption {margin-top:.65rem;font-size:.83rem}
+.fleet-story figcaption a {color:var(--muted);text-decoration:none}
+.fleet-story figcaption a:hover {color:var(--accent)}
+.site-notes {border-block:1px solid var(--rule)}
+.site-notes summary {padding:1.1rem 0}
+.site-notes[open] {padding-bottom:1.5rem}
+.site-notes p {max-width:72ch}
+@media(max-width:720px){
+  .fleet-story {display:flex;flex-direction:column;gap:0;margin-bottom:2rem}
+  .story-copy {display:contents}
+  .story-copy h1,.story-copy p:first-of-type {order:-2}
+  .fleet-story figure {order:-1;width:min(100%,320px);margin:1.5rem auto 0}
+}
