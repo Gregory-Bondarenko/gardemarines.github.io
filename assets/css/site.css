@@ -235,6 +235,13 @@ nav .lang-btn {justify-content:center; min-width:44px; font-size:.8rem; letter-s
 .fleet-story figcaption {margin-top:.65rem;font-size:.83rem}
 .fleet-story figcaption a {color:var(--muted);text-decoration:none}
 .fleet-story figcaption a:hover {color:var(--accent)}
+.rank-example {display:flex;align-items:center;gap:1.2rem;margin-top:1.2rem}
+.rank-example img {width:min(38%,175px)}
+.rank-example figcaption {margin:0;max-width:29ch}
+.fleet-results {margin-top:.65rem}
+.fleet-results li {display:grid;grid-template-columns:4ch 1fr auto;gap:1.1rem;align-items:center;border-bottom:1px solid var(--rule);padding:.55rem 0;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fleet-results a {color:var(--paper);text-decoration:none}
+.fleet-results a:hover,.fleet-results span {color:var(--accent)}
 .site-notes {border-block:1px solid var(--rule)}
 .site-notes summary {padding:1.1rem 0}
 .site-notes[open] {padding-bottom:1.5rem}
@@ -242,6 +249,6 @@ nav .lang-btn {justify-content:center; min-width:44px; font-size:.8rem; letter-s
 @media(max-width:720px){
   .fleet-story {display:flex;flex-direction:column;gap:0;margin-bottom:2rem}
   .story-copy {display:contents}
-  .story-copy h1,.story-copy p:first-of-type {order:-2}
-  .fleet-story figure {order:-1;width:min(100%,320px);margin:1.5rem auto 0}
+  .story-copy h1,.story-copy p:first-of-type,.rank-example {order:-2}
+  .fleet-story .archive-photo {order:-1;width:min(100%,320px);margin:1.5rem auto 0}
 }
