@@ -6,72 +6,76 @@ const labels = {
   '1/4 финала': 'Quarterfinal', '1/2 финала': 'Semifinal', 'Финал': 'Final',
   'За 3 место': 'Third place'
 }
-const kinds = {WC27: 'WC27', ELO: 'ELO', Scrim: en ? 'Scrim' : 'Тренировка'}
 const node = (tag, text) => {
   const item = document.createElement(tag)
   item.textContent = text
   return item
 }
 
+const preparation = 'Подготовка'
+const group = 'Группа'
+const stages = [preparation, group, '1/8 финала', '1/4 финала', '1/2 финала', 'За 3 место', 'Финал']
+
 function match(game) {
   const row = document.createElement('li')
-  const date = new Date(game.start)
-  const time = node('time', date.toLocaleDateString(en ? 'en-GB' : 'ru-RU', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Moscow'
-  }))
-  time.dateTime = game.start
-  time.append(node('small', game.start.slice(11,16) + (en ? ' MSK' : ' МСК')))
-  const opponent = node('b', game.opponent)
-  const stage = en ? labels[game.stage] : game.stage
-  const meta = game.type === 'Scrim' ? stage : [kinds[game.type], stage].filter(Boolean).join(' · ')
-  if (meta) opponent.append(node('small', meta))
-  row.append(time, opponent)
-  if (game.score) {
-    const [a,b] = game.score
-    const result = node('strong', a + ':' + b)
-    const words = en ? ['Loss','Draw','Win'] : ['Поражение','Ничья','Победа']
-    result.append(node('small', words[1 + Math.sign(a-b)]))
-    row.append(result)
-  }
+  const [year, month, day] = game.start.slice(0, 10).split('-')
+  const date = node('time', en ? day + ' ' + new Date(game.start).toLocaleString('en-GB', {
+    month: 'short', timeZone: 'Europe/Moscow'
+  }) : day + '.' + month)
+  date.dateTime = [year, month, day].join('-')
+  const tag = game.opponent.replace(/^\[|\]$/g, '')
+  const result = node('strong', game.score ? game.score.join(':') : (en ? 'Scheduled' : 'По плану'))
+  if (game.score) result.setAttribute('aria-label', (en ? 'GDM score ' : 'Счёт GDM ') + result.textContent)
+  else result.className = 'planned'
+  row.append(date, node('span', game.type === 'ELO' ? tag + ' (ELO)' : tag), result)
   return row
 }
 
-function section(title, games) {
-  const block = document.createElement('section')
-  block.className = 'cup-stage'
-  const list = document.createElement('ul')
-  list.className = 'fixture-list'
-  list.append(...games.map(match))
-  block.append(node('h3', title), list)
-  return block
+function list(games) {
+  const rows = document.createElement('ul')
+  rows.className = 'match-lines'
+  rows.append(...games.map(match))
+  return rows
 }
 
 function render(games) {
   const content = document.createDocumentFragment()
-  for (const history of [false, true]) {
-    const rows = games.filter(g => !!g.score === history)
-    if (!rows.length) continue
-    if (history) rows.reverse()
-    const title = history ? (en ? 'Results' : 'Результаты') : (en ? 'Schedule' : 'Расписание')
-    content.append(section(title, rows.filter(g => g.type !== 'Scrim')))
-    const practices = rows.filter(g => g.type === 'Scrim')
-    if (practices.length) {
+  const expanded = new Set(Array.from(root.querySelectorAll('details[open]'), el => el.dataset.stage))
+  const byStage = new Map(stages.map(stage => [stage, []]))
+  for (const game of games) {
+    // Older scrims can have no stage. Keep unassigned matches outside the tournament bracket.
+    const stage = game.stage || (game.type === 'Scrim' && game.start.slice(0,10) < '2027-01-11' ? preparation : '')
+    if (!byStage.has(stage)) byStage.set(stage, [])
+    byStage.get(stage).push(game)
+  }
+  for (const [stage, rows] of byStage) {
+    if (!rows.length && stage !== group && stage !== preparation) continue
+    const block = document.createElement('section')
+    block.className = 'cup-stage'
+    const title = stage === group ? 'Групповой этап' : stage
+    block.append(node('h3', en ? labels[stage] || 'Other matches' : title || 'Другие матчи'))
+    const body = document.createElement('div')
+    body.className = 'stage-fork'
+    const matches = rows.filter(game => game.type !== 'Scrim')
+    if (matches.length) body.append(list(matches))
+    else if (stage === group) {
+      const empty = node('p', en ? 'No matches scheduled yet.' : 'Матчи пока не назначены.')
+      empty.className = 'pending'
+      body.append(empty)
+    }
+    const scrims = rows.filter(game => game.type === 'Scrim')
+    if (scrims.length) {
       const details = document.createElement('details')
       details.className = 'practice'
-      details.open = practices.length === rows.length || !!root.querySelector('details[data-group="'+history+'"][open]')
-      details.dataset.group = history
-      const summary = node('summary', (en ? 'Scrims' : 'Тренировки') + ' (' + practices.length + ')')
-      const list = document.createElement('ul')
-      list.className = 'fixture-list'
-      list.append(...practices.map(match))
-      details.append(summary, list)
-      content.lastChild.append(details)
+      details.dataset.stage = stage
+      details.open = expanded.has(stage)
+      details.append(node('summary', (en ? 'Scrims' : 'Тренировки') + ' (' + scrims.length + ')'), list(scrims))
+      body.append(details)
     }
-  }
-  if (!games.length) {
-    const empty = node('p', en ? 'No matches announced yet.' : 'Матчи пока не объявлены.')
-    empty.className = 'pending'
-    content.append(empty)
+    if (body.childElementCount) {
+      block.append(body)
+      content.append(block)
+    }
   }
   root.replaceChildren(content)
 }
