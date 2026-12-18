@@ -1,5 +1,8 @@
 name: Winter Cup 27 schedule
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wc27.yml', 'tools/sync_wc27.py', 'tools/test_wc27.py']
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
@@ -39,6 +42,8 @@ jobs:
             git add -- "$file"
             git commit -m 'Обновить матчи Winter Cup 27'
             git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            exit 0
           elif curl -fsS --max-time 15 "https://gardemarines.ru/$file?rev=$(git rev-parse HEAD)" | cmp -s - "$file"; then
             exit 0
           fi
