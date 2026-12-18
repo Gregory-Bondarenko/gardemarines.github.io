@@ -72,7 +72,9 @@ canvas {display:block;width:100%;height:auto;max-width:620px}
 .stage-fork {border-top:1px solid var(--rule);margin-top:.7rem}
 
 .match-lines li {display:grid;grid-template-columns:auto 1fr auto;gap:.35rem .7rem;padding:.65rem 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.match-lines li.with-replay {grid-template-columns:auto 1fr auto auto}
+.rc-road .match-lines li {grid-template-columns:2.65rem minmax(0,1fr) auto}
+:lang(en).rc-road .match-lines li {grid-template-columns:3.5rem minmax(0,1fr) auto}
+.match-opponent {display:flex;align-items:center;justify-content:space-between;gap:.25rem}
 .record {display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;margin-block:-.5rem;font-size:.85rem;white-space:nowrap;text-decoration:none}
 .record:hover span,.record:focus-visible span {text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:480px){
