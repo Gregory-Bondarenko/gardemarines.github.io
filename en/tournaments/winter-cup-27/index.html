@@ -21,7 +21,7 @@
   <link rel="icon" href="/assets/images/icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=28">
 
-  <link rel="stylesheet" href="/assets/css/winter.css?v=27-2"><script defer src="/assets/js/schedule-27.js?v=28"></script>
+  <link rel="stylesheet" href="/assets/css/winter.css?v=31"><script defer src="/assets/js/schedule-27.js?v=31"></script>
 </head>
 <body id="top" class="fleet-site">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,17 +42,15 @@
   </a>
 </header>
 <section class="schedule" aria-labelledby="schedule-title">
-  <h2 id="schedule-title">Match schedule</h2>
+  <h2 id="schedule-title">Matches</h2>
   <div id="stages"></div>
 </section>
 <noscript>Enable JavaScript to view the schedule.</noscript>
 <p id="failure" hidden role="alert">Could not load the schedule. <a href="/en/tournaments/winter-cup-27/">Try again</a></p>
 <script>
 addEventListener('load', () => {
-  if (!document.querySelector('#stages .cup-stage')) {
-    document.querySelector('#stages').hidden = true
+  if (!document.getElementById('stages').dataset.loading)
     document.getElementById('failure').hidden = false
-  }
 })
 </script>
 </main>

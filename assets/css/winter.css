@@ -178,3 +178,15 @@ progress::-moz-progress-bar {background:currentColor}
 
 .edition {color:var(--muted); font-size:.9em; font-weight:400}
 .prices td span {overflow-wrap:anywhere}
+
+.schedule .fixture-list {padding:0;border:0;list-style:none;color:inherit;font-size:1rem}
+.fixture-list li {display:grid;grid-template-columns:9rem 1fr auto;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.fixture-list time {font-size:.94rem}
+.fixture-list small {display:block;margin-top:.22rem;color:var(--muted);font-size:.85rem;font-weight:400}
+.fixture-list b {overflow-wrap:anywhere}
+.fixture-list strong {text-align:right;color:var(--accent);font-size:1.35rem}
+@media(max-width:540px){
+  .fixture-list li {grid-template-columns:1fr auto;gap:.45rem}
+  .fixture-list time {grid-column:1/-1;color:var(--muted);font-size:.84rem}
+  .fixture-list time small {display:inline;margin-left:.6rem}
+}
