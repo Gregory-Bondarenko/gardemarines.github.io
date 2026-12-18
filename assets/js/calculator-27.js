@@ -18,7 +18,8 @@ const ui = english ? {
   copied: 'Lineup copied',
   manual: 'Copy the selected text manually.',
   over: 'Over the point limit by ',
-  carrier: 'Include at least one aircraft carrier.',
+  carrier: 'Only one aircraft carrier is allowed.',
+  required: 'Change your lineup. Missing classes: ',
   libertad: 'Libertad is banned.',
   lineup: 'Lineup ',
   ascending: 'Points, low to high',
@@ -39,7 +40,8 @@ const ui = english ? {
   copied: 'Состав скопирован',
   manual: 'Скопируйте выделенный текст вручную.',
   over: 'Превышен лимит очков: +',
-  carrier: 'Добавьте хотя бы один авианосец',
+  carrier: 'Допускается только один авианосец',
+  required: 'Нужна замена. В состав должны войти: ',
   libertad: 'Libertad запрещён',
   lineup: 'Состав ',
   ascending: 'Очки по возрастанию',
@@ -182,9 +184,11 @@ function downloadRoster(draft) {
 function render() {
   const total = roster.reduce((sum,id) => sum + ships[id].p,0)
   const counts = names.map((_,c) => roster.filter(i => ships[i].c===c).length)
+  const missing = (english ? ['destroyer','cruiser','battleship','aircraft carrier'] : ['эсминец','крейсер','линкор','авианосец']).filter((_,i) => !counts[i])
   const errors = []
   if (total > 132) errors.push(ui.over+(total-132))
-  if (roster.length === 8 && !counts[3]) errors.push(ui.carrier)
+  if (counts[3] > 1) errors.push(ui.carrier)
+  if (missing.length > 8-roster.length) errors.push(ui.required+missing.join(', '))
   if (roster.some(i => ships[i].n==='Libertad')) errors.push(ui.libertad)
   $('heading').textContent = ui.lineup+roster.length+ui.of + '8'
   $('jump').textContent = ui.lineup+roster.length+'/8'
@@ -198,7 +202,7 @@ function render() {
   $('summary').innerHTML = `
     <div class="row balance"><div><strong>${total}</strong>${ui.of}132 ${ui.cost}</div><span>${ui.remaining}: ${Math.max(0,132-total)}</span></div>
     <progress aria-label="${ui.budget}" max="132" value="${total}" class="${total>132?'bad':''}"></progress>
-    <div id="checks">${order.map(i=>`<span class="${i===3 && roster.length===8 && !counts[i]?'bad':counts[i]?'met':''}">${cls[i]}${names[i]} <b>${counts[i]}</b></span>`).join('')}</div>
+    <div id="checks">${order.map(i=>`<span class="${i===3&&counts[i]>1?'bad':counts[i]?'met':''}">${cls[i]}${names[i]} <b>${counts[i]}</b></span>`).join('')}</div>
     ${errors.length ? '<div role="alert" id="status" class="bad">'+errors.join('<br>')+'</div>' : ''}`
   $('roster').innerHTML = roster.map((id,i)=>({id,i,rank:order.indexOf(ships[id].c)}))
     .sort((a,b)=>a.rank-b.rank)
