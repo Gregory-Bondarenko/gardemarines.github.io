@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141413">
   <title>Winter Cup 27 | Гардемарины</title>
-  <meta name="description" content="Расписание матчей и тренировок флота, калькулятор состава на Winter Cup 27.">
+  <meta name="description" content="Матчи и тренировок флота, калькулятор состава на Winter Cup 27.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="alternate" hreflang="ru" href="https://gardemarines.ru/tournaments/winter-cup-27/">
   <link rel="alternate" hreflang="en" href="https://gardemarines.ru/en/tournaments/winter-cup-27/">
@@ -21,7 +21,7 @@
   <link rel="icon" href="/assets/images/icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=28">
 
-  <link rel="stylesheet" href="/assets/css/winter.css?v=27-2"><script defer src="/assets/js/schedule-27.js?v=28"></script>
+  <link rel="stylesheet" href="/assets/css/winter.css?v=31"><script defer src="/assets/js/schedule-27.js?v=31"></script>
 </head>
 <body id="top" class="fleet-site">
 <a class="skip-link" href="#main">К содержанию</a>
@@ -42,17 +42,15 @@
   </a>
 </header>
 <section class="schedule" aria-labelledby="schedule-title">
-  <h2 id="schedule-title">Расписание матчей</h2>
+  <h2 id="schedule-title">Матчи</h2>
   <div id="stages"></div>
 </section>
 <noscript>Для загрузки расписания включите JavaScript.</noscript>
 <p id="failure" hidden role="alert">Не удалось загрузить расписание. <a href="/tournaments/winter-cup-27/">Попробовать ещё раз</a></p>
 <script>
 addEventListener('load', () => {
-  if (!document.querySelector('#stages .cup-stage')) {
-    document.querySelector('#stages').hidden = true
+  if (!document.getElementById('stages').dataset.loading)
     document.getElementById('failure').hidden = false
-  }
 })
 </script>
 </main>
