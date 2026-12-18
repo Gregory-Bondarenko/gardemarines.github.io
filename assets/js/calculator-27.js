@@ -1,7 +1,7 @@
 const groups=[
-'Sharki:22|Z-52:22|Gdańsk:21|Halland:21|Burrows:20|F. Sherman:19|Gearing:18|Daring:17|Kleber:17|Vampire II:17|La Pampa:15|Khabarovsk:14|A. Regolo:13|Shimakaze:12',
-'Gouden Leeuw:23|Brisbane:22|Brisbane B:22|Defence:21|Des Moines:21|Worcester:21|Minotaur:20|Hindenburg:19|Smolensk:19|Venezia:19|Stalingrad:18|Alaska:17|Alaska B:17|Napoli:17|Napoli B:17|Puerto Rico:17|Austin:16|Castilla:16|Henri IV:16|Marseille:16|San Martín:16|Gibraltar:15|Hildebrand:15|Jinan:15|Yoshino:14|Colbert:13|Sevastopol:12|Zao:11',
-'Louisiana:23|Aki:22|Aki SE 25:22|Rhode Island:22|Rhode Island B:22|Incomparable:21|Incomparable SE 25:21|Preussen:21|Ruggiero di Lauria:21|Ohio:20|BA Montana:19|Conqueror:19|Shikishima:19|St. Vincent:19|Thunderer:19|Yamato:19|Vermont:18|C. Colombo:17|Montana:16|Slava:16|Kremlin:15|Mecklenburg:14|Mecklenburg Golden:14|Bourgogne:13|Schlieffen:12|Großer Kurfürst:10|Libertad:14',
+'Sharki:21|Z-52:21|Gdańsk:21|Halland:22|Burrows:20|F. Sherman:19|Gearing:18|Daring:17|Kleber:16|Vampire II:17|La Pampa:15|Khabarovsk:14|A. Regolo:13|Shimakaze:12',
+'Gouden Leeuw:23|Brisbane:22|Brisbane B:22|Defence:21|Des Moines:21|Worcester:21|Minotaur:20|Hindenburg:19|Smolensk:19|Venezia:19|Stalingrad:18|Alaska:17|Alaska B:17|Napoli:18|Napoli B:18|Puerto Rico:17|Austin:18|Castilla:16|Henri IV:15|Marseille:16|San Martín:16|Gibraltar:15|Hildebrand:15|Jinan:15|Yoshino:14|Colbert:13|Sevastopol:12|Zao:11',
+'Louisiana:23|Aki:23|Aki SE 25:23|Rhode Island:22|Rhode Island B:22|Incomparable:20|Incomparable SE 25:20|Preussen:21|Ruggiero di Lauria:21|Ohio:20|BA Montana:20|Conqueror:18|Shikishima:19|St. Vincent:19|Thunderer:19|Yamato:19|Vermont:18|C. Colombo:17|Montana:16|Slava:17|Kremlin:15|Mecklenburg:13|Mecklenburg Golden:13|Bourgogne:13|Schlieffen:12|Großer Kurfürst:11|Libertad:14',
 'Graf Zeppelin:7|Graf Zeppelin B:7|Indomitable:7|Theseus:7|Chkalov:6|AL Formidable:5|Implacable:4|Kaga:4|Saipan:4|Shōkaku:4|Enterprise:3|Lexington:3|August von Parseval:2|Pobeda:1']
 const $ = id => document.getElementById(id)
 const english = document.documentElement.lang === 'en'
@@ -18,8 +18,7 @@ const ui = english ? {
   copied: 'Lineup copied',
   manual: 'Copy the selected text manually.',
   over: 'Over the point limit by ',
-  carrier: 'Only one aircraft carrier is allowed.',
-  required: 'Change your lineup. Missing classes: ',
+  carrier: 'Include at least one aircraft carrier.',
   libertad: 'Libertad is banned.',
   lineup: 'Lineup ',
   ascending: 'Points, low to high',
@@ -40,8 +39,7 @@ const ui = english ? {
   copied: 'Состав скопирован',
   manual: 'Скопируйте выделенный текст вручную.',
   over: 'Превышен лимит очков: +',
-  carrier: 'Допускается только один авианосец',
-  required: 'Нужна замена. В состав должны войти: ',
+  carrier: 'Добавьте хотя бы один авианосец',
   libertad: 'Libertad запрещён',
   lineup: 'Состав ',
   ascending: 'Очки по возрастанию',
@@ -184,11 +182,9 @@ function downloadRoster(draft) {
 function render() {
   const total = roster.reduce((sum,id) => sum + ships[id].p,0)
   const counts = names.map((_,c) => roster.filter(i => ships[i].c===c).length)
-  const missing = (english ? ['destroyer','cruiser','battleship','aircraft carrier'] : ['эсминец','крейсер','линкор','авианосец']).filter((_,i) => !counts[i])
   const errors = []
   if (total > 132) errors.push(ui.over+(total-132))
-  if (counts[3] > 1) errors.push(ui.carrier)
-  if (missing.length > 8-roster.length) errors.push(ui.required+missing.join(', '))
+  if (roster.length === 8 && !counts[3]) errors.push(ui.carrier)
   if (roster.some(i => ships[i].n==='Libertad')) errors.push(ui.libertad)
   $('heading').textContent = ui.lineup+roster.length+ui.of + '8'
   $('jump').textContent = ui.lineup+roster.length+'/8'
@@ -202,7 +198,7 @@ function render() {
   $('summary').innerHTML = `
     <div class="row balance"><div><strong>${total}</strong>${ui.of}132 ${ui.cost}</div><span>${ui.remaining}: ${Math.max(0,132-total)}</span></div>
     <progress aria-label="${ui.budget}" max="132" value="${total}" class="${total>132?'bad':''}"></progress>
-    <div id="checks">${order.map(i=>`<span class="${i===3&&counts[i]>1?'bad':counts[i]?'met':''}">${cls[i]}${names[i]} <b>${counts[i]}</b></span>`).join('')}</div>
+    <div id="checks">${order.map(i=>`<span class="${i===3 && roster.length===8 && !counts[i]?'bad':counts[i]?'met':''}">${cls[i]}${names[i]} <b>${counts[i]}</b></span>`).join('')}</div>
     ${errors.length ? '<div role="alert" id="status" class="bad">'+errors.join('<br>')+'</div>' : ''}`
   $('roster').innerHTML = roster.map((id,i)=>({id,i,rank:order.indexOf(ships[id].c)}))
     .sort((a,b)=>a.rank-b.rank)
