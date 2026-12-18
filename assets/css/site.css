@@ -72,7 +72,14 @@ canvas {display:block;width:100%;height:auto;max-width:620px}
 .stage-fork {border-top:1px solid var(--rule);margin-top:.7rem}
 
 .match-lines li {display:grid;grid-template-columns:auto 1fr auto;gap:.35rem .7rem;padding:.65rem 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.record {grid-column:2/-1;font-size:.85rem}
+.match-lines li.with-replay {grid-template-columns:auto 1fr auto auto}
+.record {display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;margin-block:-.5rem;font-size:.85rem;white-space:nowrap;text-decoration:none}
+.record:hover span,.record:focus-visible span {text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:480px){
+ .record {min-width:44px}
+ .record svg {width:20px;height:20px}
+ .record span {display:none}
+}
 .cup-summary {position:sticky;top:6rem;align-self:start;padding:1.5rem;background:var(--panel)}
 .cup-summary dt {margin-top:1rem}
 .cup-summary dd {font-size:1.6rem;color:var(--accent)}
