@@ -196,7 +196,8 @@ a.result-row:hover .history-link {text-decoration:underline}
 
 .foot {border-top:1px solid var(--rule);display:flex;align-items:center;gap:clamp(.65rem,3vw,2rem);font-size:clamp(.78rem,2vw,.95rem);min-height:76px}
 .foot a {display:flex;align-items:center;color:var(--muted);text-decoration:none;min-height:44px}
-.foot a:first-child {margin-right:auto;color:var(--paper)}
+.foot a:first-child {gap:.5rem;margin-right:auto;color:var(--paper)}
+.foot img {mix-blend-mode:screen}
 .foot a:hover {color:var(--accent)}
 .info a {overflow-wrap:anywhere}
 .lost {display:grid;align-items:center;min-height:calc(100svh - 150px);background:var(--shade),url(/assets/images/aurora.webp) 62% center/cover no-repeat}
