@@ -1,0 +1,51 @@
+name: Winter Cup 27 schedule
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wc27.yml', 'tools/sync_wc27.py', 'tools/test_wc27.py']
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: wc27-schedule
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate the importer
+        run: python3 -B -m unittest discover -s tools
+      - name: Read approved matches
+        env:
+          WC27_SHEET_ID: ${{ secrets.WC27_SHEET_ID }}
+        run: python3 tools/sync_wc27.py
+      - name: Publish only changed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/data/wc27.json
+          if ! git diff --quiet -- "$file"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- "$file"
+            git commit -m 'Обновить матчи Winter Cup 27'
+            git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            exit 0
+          elif curl -fsS --max-time 15 "https://gardemarines.ru/$file?rev=$(git rev-parse HEAD)" | cmp -s - "$file"; then
+            exit 0
+          fi
+          # Push with GITHUB_TOKEN does not start a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null

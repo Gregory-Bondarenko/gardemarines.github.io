@@ -19,15 +19,15 @@
   <meta property="og:image" content="https://gardemarines.ru/assets/images/logo.png">
   <meta property="og:image:alt" content="Эмблема флота Гардемарины">
   <link rel="icon" href="/assets/images/icon.png">
-  <link rel="stylesheet" href="/assets/css/site.css?v=28">
+  <link rel="stylesheet" href="/assets/css/site.css?v=about4">
 
-  <link rel="stylesheet" href="/assets/css/winter.css?v=27-2"><script defer src="/assets/js/schedule-27.js?v=28"></script>
+  <link rel="stylesheet" href="/assets/css/winter.css?v=32"><script defer src="/assets/js/schedule-27.js?v=32"></script>
 </head>
 <body id="top" class="fleet-site">
 <a class="skip-link" href="#main">К содержанию</a>
 <header class="masthead"><div class="page-width masthead-inner">
   <a class="wordmark" href="/"><img src="/assets/images/crest.webp" width="40" height="40" alt=""><strong>GARDEMARINES</strong><span>[GDM]</span></a>
-  <nav aria-label="Разделы сайта"><a aria-current="location" href="/#tournaments">Турниры</a><a href="/#roster">Состав</a><a class="lang-btn" href="/en/tournaments/winter-cup-27/" lang="en" hreflang="en" aria-label="English version">EN</a></nav>
+  <nav aria-label="Разделы сайта"><a aria-current="location" href="/#tournaments">Турниры</a><a href="/#roster">Состав</a><a href="/#statistics">Статистика</a><a href="/about/">О нас</a><a class="lang-btn" href="/en/tournaments/winter-cup-27/" lang="en" hreflang="en" aria-label="English version">EN</a></nav>
 </div></header>
 
 <main id="main" class="page-width winter">
@@ -42,20 +42,18 @@
   </a>
 </header>
 <section class="schedule" aria-labelledby="schedule-title">
-  <h2 id="schedule-title">Расписание матчей</h2>
+  <h2 id="schedule-title">Матчи</h2>
   <div id="stages"></div>
 </section>
 <noscript>Для загрузки расписания включите JavaScript.</noscript>
 <p id="failure" hidden role="alert">Не удалось загрузить расписание. <a href="/tournaments/winter-cup-27/">Попробовать ещё раз</a></p>
 <script>
 addEventListener('load', () => {
-  if (!document.querySelector('#stages .cup-stage')) {
-    document.querySelector('#stages').hidden = true
+  if (!document.getElementById('stages').dataset.loading)
     document.getElementById('failure').hidden = false
-  }
 })
 </script>
 </main>
-<footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/">Гардемарины</a><a href="/about/">О нас</a><a href="#top">Наверх ↑</a></div></footer>
+<footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/">Гардемарины</a><a href="#top">Наверх ↑</a></div></footer>
 </body>
 </html>

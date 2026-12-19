@@ -19,7 +19,8 @@
   <meta property="og:image" content="https://gardemarines.ru/assets/images/logo.png">
   <meta property="og:image:alt" content="Gardemarines fleet crest">
   <link rel="icon" href="/assets/images/icon.png">
-  <link rel="stylesheet" href="/assets/css/site.css?v=28">
+  <link rel="stylesheet" href="/assets/css/site.css?v=about4">
+  <link rel="stylesheet" href="/assets/css/statistics.css?v=1">
   <link rel="preload" as="image" href="/assets/images/aurora.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Gardemarines","alternateName":"GARDEMARINES [GDM]","url":"https://gardemarines.ru/en/","inLanguage":"en"}</script>
 
@@ -28,7 +29,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead"><div class="page-width masthead-inner" data-nosnippet>
   <a class="wordmark" href="/en/"><img src="/assets/images/crest.webp" width="40" height="40" alt=""><strong>GARDEMARINES</strong><span>[GDM]</span></a>
-  <nav aria-label="Main navigation"><a href="/en/#tournaments">Tournaments</a><a href="/en/#roster">Roster</a><a class="lang-btn" href="/" lang="ru" hreflang="ru" aria-label="Русская версия">RU</a></nav>
+  <nav aria-label="Main navigation"><a href="/en/#tournaments">Tournaments</a><a href="/en/#roster">Roster</a><a href="/en/#statistics">Stats</a><a href="/en/about/">About us</a><a class="lang-btn" href="/" lang="ru" hreflang="ru" aria-label="Русская версия">RU</a></nav>
 </div></header>
 <main id="main">
 <section class="opening" aria-labelledby="site-title">
@@ -57,10 +58,18 @@
   <div class="roster-copy"><h2 id="roster-title">Fleet roster</h2><p>45 members</p></div>
   <div class="scope"><canvas id="radarCanvas" width="620" height="620" role="img" aria-label="Fleet roster radar">Fleet roster.</canvas></div>
 </div></section>
+<section class="page-width content-section" id="statistics" aria-labelledby="stats-title">
+<div class="section-head"><h2 id="stats-title">Fleet statistics</h2></div>
+<div class="switch" role="group" aria-label="Calculation method"><button aria-pressed="false">Average</button><button aria-pressed="true">Weighted average</button><button aria-pressed="false">Median</button></div>
+<div class="method"><p aria-hidden="true">Each player with a recorded value counts equally towards the average</p><p aria-hidden="false">Players with more battles contribute more to both the average win rate and the average K/D ratio</p><p aria-hidden="true">We sort the values and take the middle one. For an even count, we average the two middle values</p></div>
+<dl class="readout" aria-live="polite" aria-atomic="true"><div><dt>Win rate</dt><dd>62.67%</dd></div><div><dt>K/D ratio</dt><dd>2.22</dd></div></dl>
+<section class="experience"><h3>Total battles</h3><p><span>≈ 628,900 battles</span><span><i>≈</i>125,780 hours</span><span><i>≈</i>5,241 days</span><span><i>≈</i>14.4 years</span></p><small>Based on an average battle length of 12 minutes</small></section>
+<div class="cuts"><section><h3>Win rate<small>Players</small></h3><ul><li><span>≥ 55%</span><i aria-hidden="true" style="--fill:95.455%"></i><b>42 of 44</b></li><li><span>≥ 60%</span><i aria-hidden="true" style="--fill:65.909%"></i><b>29 of 44</b></li><li><span>≥ 65%</span><i aria-hidden="true" style="--fill:34.091%"></i><b>15 of 44</b></li><li><span>≥ 70%</span><i aria-hidden="true" style="--fill:11.364%"></i><b>5 of 44</b></li></ul></section><section><h3>K/D<small>Players</small></h3><ul><li><span>≥ 1.5</span><i aria-hidden="true" style="--fill:86.667%"></i><b>39 of 45</b></li><li><span>≥ 2</span><i aria-hidden="true" style="--fill:48.889%"></i><b>22 of 45</b></li><li><span>≥ 2.5</span><i aria-hidden="true" style="--fill:35.556%"></i><b>16 of 45</b></li><li><span>≥ 3</span><i aria-hidden="true" style="--fill:15.556%"></i><b>7 of 45</b></li></ul></section></div></section>
 </main>
-<footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/en/">Gardemarines</a><a href="/en/about/">About us</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="/assets/js/radar.js?v=28"></script>
+<footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/en/">Gardemarines</a><a href="#top">Back to top ↑</a></div></footer>
+<script src="/assets/js/radar.js?v=29"></script>
 <script src="/assets/js/navigation.js?v=28"></script>
 
+<script src="/assets/js/statistics.js?v=1"></script>
 </body>
 </html>

@@ -178,3 +178,13 @@ progress::-moz-progress-bar {background:currentColor}
 
 .edition {color:var(--muted); font-size:.9em; font-weight:400}
 .prices td span {overflow-wrap:anywhere}
+.schedule .stage-fork {display:block}
+.schedule .pending {margin-top:.7rem;padding-bottom:0}
+.schedule .match-lines li {align-items:center}
+.schedule .match-lines strong {text-align:right}
+.schedule .match-lines .planned {color:var(--muted);font-size:.9rem;font-weight:400}
+@media(max-width:480px){
+  .schedule .match-lines li {gap:.4rem;font-size:1rem}
+  .schedule .match-lines span {overflow-wrap:anywhere}
+  .schedule .practice ul {padding-left:.6rem}
+}

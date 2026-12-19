@@ -50,7 +50,7 @@
     {nick:'sagoyakov_roman-', tier:'all', labelOffsetX:10},
     {nick:'lll_QuaZar_lll', tier:'all'},
     {nick:'Ch3ckm4t1c', tier:'all'},
-    {nick:'DENis3040', tier:'all'},
+    {nick:'Right2fighT-', tier:'all'},
     {nick:'Redvoin RF', tier:'all'},
     {nick:'SharOn_RU', tier:'all'}
   ];

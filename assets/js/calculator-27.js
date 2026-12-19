@@ -1,7 +1,7 @@
 const groups=[
-'Sharki:22|Z-52:22|Gdańsk:21|Halland:21|Burrows:20|F. Sherman:19|Gearing:18|Daring:17|Kleber:17|Vampire II:17|La Pampa:15|Khabarovsk:14|A. Regolo:13|Shimakaze:12',
-'Gouden Leeuw:23|Brisbane:22|Brisbane B:22|Defence:21|Des Moines:21|Worcester:21|Minotaur:20|Hindenburg:19|Smolensk:19|Venezia:19|Stalingrad:18|Alaska:17|Alaska B:17|Napoli:17|Napoli B:17|Puerto Rico:17|Austin:16|Castilla:16|Henri IV:16|Marseille:16|San Martín:16|Gibraltar:15|Hildebrand:15|Jinan:15|Yoshino:14|Colbert:13|Sevastopol:12|Zao:11',
-'Louisiana:23|Aki:22|Aki SE 25:22|Rhode Island:22|Rhode Island B:22|Incomparable:21|Incomparable SE 25:21|Preussen:21|Ruggiero di Lauria:21|Ohio:20|BA Montana:19|Conqueror:19|Shikishima:19|St. Vincent:19|Thunderer:19|Yamato:19|Vermont:18|C. Colombo:17|Montana:16|Slava:16|Kremlin:15|Mecklenburg:14|Mecklenburg Golden:14|Bourgogne:13|Schlieffen:12|Großer Kurfürst:10|Libertad:14',
+'Sharki:21|Z-52:21|Gdańsk:21|Halland:22|Burrows:20|F. Sherman:19|Gearing:18|Daring:17|Kleber:16|Vampire II:17|La Pampa:15|Khabarovsk:14|A. Regolo:13|Shimakaze:12',
+'Gouden Leeuw:23|Brisbane:22|Brisbane B:22|Defence:21|Des Moines:21|Worcester:21|Minotaur:20|Hindenburg:19|Smolensk:19|Venezia:19|Stalingrad:18|Alaska:17|Alaska B:17|Napoli:18|Napoli B:18|Puerto Rico:17|Austin:18|Castilla:16|Henri IV:15|Marseille:16|San Martín:16|Gibraltar:15|Hildebrand:15|Jinan:15|Yoshino:14|Colbert:13|Sevastopol:12|Zao:11',
+'Louisiana:23|Aki:23|Aki SE 25:23|Rhode Island:22|Rhode Island B:22|Incomparable:20|Incomparable SE 25:20|Preussen:21|Ruggiero di Lauria:21|Ohio:20|BA Montana:20|Conqueror:18|Shikishima:19|St. Vincent:19|Thunderer:19|Yamato:19|Vermont:18|C. Colombo:17|Montana:16|Slava:17|Kremlin:15|Mecklenburg:13|Mecklenburg Golden:13|Bourgogne:13|Schlieffen:12|Großer Kurfürst:11|Libertad:14',
 'Graf Zeppelin:7|Graf Zeppelin B:7|Indomitable:7|Theseus:7|Chkalov:6|AL Formidable:5|Implacable:4|Kaga:4|Saipan:4|Shōkaku:4|Enterprise:3|Lexington:3|August von Parseval:2|Pobeda:1']
 const $ = id => document.getElementById(id)
 const english = document.documentElement.lang === 'en'
