@@ -20,6 +20,7 @@
   <meta property="og:image:alt" content="Эмблема флота Гардемарины">
   <link rel="icon" href="/assets/images/icon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=28">
+  <link rel="stylesheet" href="/assets/css/statistics.css?v=1">
   <link rel="preload" as="image" href="/assets/images/aurora.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Гардемарины","alternateName":"GARDEMARINES [GDM]","url":"https://gardemarines.ru/","inLanguage":"ru"}</script>
   <meta name="yandex-verification" content="8a59f5874d14fa97">
@@ -29,7 +30,7 @@
 <a class="skip-link" href="#main">К содержанию</a>
 <header class="masthead"><div class="page-width masthead-inner" data-nosnippet>
   <a class="wordmark" href="/"><img src="/assets/images/crest.webp" width="40" height="40" alt=""><strong>GARDEMARINES</strong><span>[GDM]</span></a>
-  <nav aria-label="Разделы сайта"><a href="/#tournaments">Турниры</a><a href="/#roster">Состав</a><a class="lang-btn" href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a></nav>
+  <nav aria-label="Разделы сайта"><a href="/#tournaments">Турниры</a><a href="/#roster">Состав</a><a href="/#statistics">Статистика</a><a class="lang-btn" href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a></nav>
 </div></header>
 <main id="main">
 <section class="opening" aria-labelledby="site-title">
@@ -58,10 +59,18 @@
   <div class="roster-copy"><h2 id="roster-title">Состав флота</h2><p>Всего 45 участников</p></div>
   <div class="scope"><canvas id="radarCanvas" width="620" height="620" role="img" aria-label="Радар состава флота">Состав флота.</canvas></div>
 </div></section>
+<section class="page-width content-section" id="statistics" aria-labelledby="stats-title">
+<div class="section-head"><h2 id="stats-title">Статистика флота</h2></div>
+<div class="switch" role="group" aria-label="Способ расчёта"><button aria-pressed="false">Среднее</button><button aria-pressed="true">Средневзвешенное</button><button aria-pressed="false">Медиана</button></div>
+<div class="method"><p aria-hidden="true">Складываем значения каждого показателя и делим на число игроков с доступными данными</p><p aria-hidden="false">Чем больше боёв у игрока, тем сильнее его процент побед и К/Д влияют на результат</p><p aria-hidden="true">Сортируем значения и берём центральное. Если значений чётное число, усредняем два центральных</p></div>
+<dl class="readout" aria-live="polite" aria-atomic="true"><div><dt>Процент побед</dt><dd>62,67%</dd></div><div><dt>Коэффициент К/Д</dt><dd>2,22</dd></div></dl>
+<section class="experience"><h3>Сумма боёв</h3><p><span>≈ 628 900 боёв</span><span><i>≈</i>125 780 часов</span><span><i>≈</i>5 241 день</span><span><i>≈</i>14,4 года</span></p><small>При средней длительности боя 12 минут</small></section>
+<div class="cuts"><section><h3>Победы<small>Игроки</small></h3><ul><li><span>От 55%</span><i aria-hidden="true" style="--fill:95.455%"></i><b>42 из 44</b></li><li><span>От 60%</span><i aria-hidden="true" style="--fill:65.909%"></i><b>29 из 44</b></li><li><span>От 65%</span><i aria-hidden="true" style="--fill:34.091%"></i><b>15 из 44</b></li><li><span>От 70%</span><i aria-hidden="true" style="--fill:11.364%"></i><b>5 из 44</b></li></ul></section><section><h3>К/Д<small>Игроки</small></h3><ul><li><span>От 1,5</span><i aria-hidden="true" style="--fill:86.667%"></i><b>39 из 45</b></li><li><span>От 2</span><i aria-hidden="true" style="--fill:48.889%"></i><b>22 из 45</b></li><li><span>От 2,5</span><i aria-hidden="true" style="--fill:35.556%"></i><b>16 из 45</b></li><li><span>От 3</span><i aria-hidden="true" style="--fill:15.556%"></i><b>7 из 45</b></li></ul></section></div></section>
 </main>
 <footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/">Гардемарины</a><a href="/privacy/">О сайте</a><a href="#top">Наверх ↑</a></div></footer>
 <script src="/assets/js/radar.js?v=29"></script>
 <script src="/assets/js/navigation.js?v=28"></script>
 
+<script src="/assets/js/statistics.js?v=1"></script>
 </body>
 </html>
