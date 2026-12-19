@@ -1,0 +1,49 @@
+name: Site checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tools -v
+      - run: for file in assets/js/*.js; do node --check "$file"; done
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish new version notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          notes=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'releases/v*.md')
+          [[ -n "$notes" ]] || exit 0
+          [[ "$notes" =~ ^releases/v[0-9]+\.[0-9]+\.[0-9]+\.md$ ]] || exit 1
+          tag=$(basename "$notes" .md)
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "Tag $tag already exists" >&2
+            exit 1
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Gardemarines $tag" --notes-file "$notes"
