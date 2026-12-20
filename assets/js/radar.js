@@ -246,13 +246,11 @@
   }
 
   const compact=matchMedia("(max-width: 720px)");
-  layoutLabels();
-  compact.addEventListener('change',layoutLabels);
-  document.fonts.load('500 15px Golos').then(layoutLabels, layoutLabels);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
   function drawDots(){
     dots.forEach(d=>{
-      if(d.bright<0.01)return;
       const a=d.bright;
+      if(a<0.01)return;
       ctx.save();ctx.globalAlpha=a*0.15;
       ctx.beginPath();ctx.arc(d.x,d.y,12,0,TAU);
       ctx.fillStyle='#eac16e';ctx.fill();ctx.restore();
@@ -294,45 +292,41 @@
     frameId = requestAnimationFrame(frame);
   }
 
-  const controls = document.getElementById('radar-controls');
-  const list = controls.querySelector('ul');
-  const toggle = controls.querySelector('button');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches;
   let visible = false;
-
-  for (const nick of PLAYERS.map(p => p.nick).sort((a,b) => a.localeCompare(b))) {
-    const item = document.createElement('li');
-    item.textContent = nick;
-    list.append(item);
-  }
-  controls.hidden = false;
-  controls.querySelector('details').open = paused;
-
   function syncRadar(){
-    toggle.textContent = paused
-      ? (english ? 'Start radar' : 'Запустить радар')
-      : (english ? 'Pause radar' : 'Остановить радар');
-    if (paused || !visible) {
+    if (motion.matches || !visible) {
       if (frameId !== null) cancelAnimationFrame(frameId);
       frameId = null;
     } else if (frameId === null) {
       frameId = requestAnimationFrame(frame);
     }
   }
-  function redrawStill(){
-    if (paused) { drawBg(); drawSweep(); drawDots(); }
+  function refreshLayout(){
+    if (!motion.matches) {
+      layoutLabels();
+      return;
+    }
+    // Fit three columns within the dial, without relying on sweep timing.
+    drawBg();
+    ctx.save();
+    ctx.font='500 15px Golos, sans-serif';
+    ctx.fillStyle='#f7e6bd';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    const rows=Math.ceil(dots.length/3);
+    const step=Math.min(19,266/Math.max(1,rows-1));
+    dots.forEach((d,i)=>{
+      const x=CX+(Math.floor(i/rows)-1)*138;
+      const y=CY+(i%rows-(rows-1)/2)*step;
+      ctx.fillText(d.nick,x,y,130);
+    });
+    ctx.restore();
   }
-  toggle.addEventListener('click', () => { paused = !paused; syncRadar(); });
-  motion.addEventListener('change', () => {
-    paused = motion.matches;
-    if (paused) controls.querySelector('details').open = true;
-    syncRadar();
-  });
-  compact.addEventListener('change', redrawStill);
-  document.fonts.ready.then(redrawStill);
-  redrawStill();
-  syncRadar();
+  compact.addEventListener('change', refreshLayout);
+  motion.addEventListener('change', () => { syncRadar(); refreshLayout(); });
+  refreshLayout();
+  document.fonts.load('500 15px Golos').then(refreshLayout, refreshLayout);
+  document.fonts.ready.then(refreshLayout);
   new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].isIntersecting;
     syncRadar();
