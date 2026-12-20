@@ -1,5 +1,6 @@
 (() => {
   const section = document.getElementById('statistics')
+  section.querySelectorAll('[data-fill]').forEach(item => item.style.setProperty('--fill', item.dataset.fill))
   const bar = section.querySelector('.switch')
   const buttons = [...bar.querySelectorAll('button')]
   const notes = section.querySelectorAll('.method p')

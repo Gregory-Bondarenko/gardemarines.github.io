@@ -123,3 +123,9 @@ node --check assets/js/calculator-27.js
 Разработчик сайта в Telegram · [@Bondarenko_Gregory](https://t.me/Bondarenko_Gregory)
 
 Дизайн-концепт и логотип · [@BodyaFokich](https://t.me/BodyaFokich)
+
+## Безопасность и доступность
+
+[Правила публикации и сообщения о проблемах](SECURITY.md)
+
+При включённом в системе ограничении движения радар показывает состав без анимации.
