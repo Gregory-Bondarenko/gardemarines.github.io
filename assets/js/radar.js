@@ -137,6 +137,7 @@
     for(const {d,m,width,start} of contacts){
       const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
       const neighbors=placed.filter(p=>Math.abs(p.start-start)<visibleArc);
+      const markers=contacts.filter(p=>p.d!==d && Math.abs(p.start-start)<visibleArc);
       const right=d.x>CX, below=d.y>CY;
       let best=null;
       for(let shift=0;shift<=W;shift+=4){
@@ -149,7 +150,9 @@
           for(const side of [1,-1,0]){
             const x=Math.max(CX-room,Math.min(CX+room,d.x+side*(width/2+9)));
             if(Math.abs(x-d.x)<width/2+7 && shift<h/2+6)continue;
-            if(neighbors.some(p=>Math.abs(x-p.x)<(width+p.width)/2+7 && Math.abs(y-p.y)<(h+p.h)/2+6))continue;
+            if(neighbors.some(p=>Math.abs(x-p.x)<(width+p.width)/2+13 && Math.abs(y-p.y)<(h+p.h)/2+10))continue;
+            // Keep every visible contact clear of other players' text.
+            if(markers.some(p=>Math.abs(x-p.d.x)<width/2+10 && Math.abs(y-p.d.y)<h/2+10))continue;
             const score=Math.hypot(Math.max(0,Math.abs(x-d.x)-width/2),shift)
               +(side===(right?1:-1)?0:side===0?4:8)+((y>d.y)===below?0:3);
             if(!best||score<best.score)best={x,y,width,h,start,score};
@@ -245,7 +248,7 @@
   const compact=matchMedia("(max-width: 720px)");
   layoutLabels();
   compact.addEventListener('change',layoutLabels);
-  document.fonts.ready.then(layoutLabels);
+  document.fonts.load('500 15px Golos').then(layoutLabels, layoutLabels);
   function drawDots(){
     dots.forEach(d=>{
       if(d.bright<0.01)return;
