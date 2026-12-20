@@ -268,10 +268,10 @@
   }
 
   let frameId = null;
-  function frame(){
+  function tick(){
     sweep=norm(sweep+SPEED);
     totalAngle+=SPEED;
-    if(totalAngle>=TAU*TOTAL+0.01){reset();frameId=requestAnimationFrame(frame);return;}
+    if(totalAngle>=TAU*TOTAL+0.01){reset();return;}
 
     const passes=totalAngle/TAU;
     dots.forEach(d=>{
@@ -288,8 +288,20 @@
       }
     });
 
-    drawBg();drawSweep();drawDots();
+  }
+
+  // Preserve the original 60 Hz simulation. Batch two ticks per mobile paint.
+  const tickMs = 1000 / 60;
+  let last = null;
+  function frame(now){
     frameId = requestAnimationFrame(frame);
+    const interval = compact.matches ? 2 : 1;
+    if (last === null) last = now - interval * tickMs;
+    const steps = Math.floor((now - last + 0.1) / tickMs);
+    if (steps < interval) return;
+    last += steps * tickMs;
+    for (let i = 0; i < Math.min(steps, 6); i++) tick();
+    drawBg();drawSweep();drawDots();
   }
 
   let visible = false;
@@ -297,6 +309,7 @@
     if (motion.matches || !visible) {
       if (frameId !== null) cancelAnimationFrame(frameId);
       frameId = null;
+      last = null;
     } else if (frameId === null) {
       frameId = requestAnimationFrame(frame);
     }
