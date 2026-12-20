@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141413">
   <title>Калькулятор Winter Cup 27 | Гардемарины</title>
@@ -86,14 +87,7 @@
 </div>
 <noscript>Для загрузки калькулятора включите JavaScript.</noscript>
 <p id="failure" hidden role="alert">Не удалось загрузить калькулятор. <a href="/tournaments/winter-cup-27/calculator/">Попробовать ещё раз</a></p>
-<script>
-addEventListener('load', () => {
-  if (!document.querySelector('#list .ship')) {
-    document.querySelector('.calc').hidden = true
-    document.getElementById('failure').hidden = false
-  }
-})
-</script>
+<script src="/assets/js/check-calculator.js"></script>
 </main>
 <footer class="site-footer" data-nosnippet><div class="page-width foot"><a href="/"><img src="/assets/images/crest.webp" width="28" height="28" alt="">Гардемарины</a><a href="#top">Наверх ↑</a></div></footer>
 </body>

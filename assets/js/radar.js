@@ -294,15 +294,47 @@
     frameId = requestAnimationFrame(frame);
   }
 
-  // Pause outside the viewport without resetting the sweep or fading labels.
-  const radarObs = new IntersectionObserver(entries => {
-    const visible = entries[entries.length - 1].isIntersecting;
-    if (visible && frameId === null) {
-      frameId = requestAnimationFrame(frame);
-    } else if (!visible && frameId !== null) {
-      cancelAnimationFrame(frameId);
+  const controls = document.getElementById('radar-controls');
+  const list = controls.querySelector('ul');
+  const toggle = controls.querySelector('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = false;
+
+  for (const nick of PLAYERS.map(p => p.nick).sort((a,b) => a.localeCompare(b))) {
+    const item = document.createElement('li');
+    item.textContent = nick;
+    list.append(item);
+  }
+  controls.hidden = false;
+  controls.querySelector('details').open = paused;
+
+  function syncRadar(){
+    toggle.textContent = paused
+      ? (english ? 'Start radar' : 'Запустить радар')
+      : (english ? 'Pause radar' : 'Остановить радар');
+    if (paused || !visible) {
+      if (frameId !== null) cancelAnimationFrame(frameId);
       frameId = null;
+    } else if (frameId === null) {
+      frameId = requestAnimationFrame(frame);
     }
+  }
+  function redrawStill(){
+    if (paused) { drawBg(); drawSweep(); drawDots(); }
+  }
+  toggle.addEventListener('click', () => { paused = !paused; syncRadar(); });
+  motion.addEventListener('change', () => {
+    paused = motion.matches;
+    if (paused) controls.querySelector('details').open = true;
+    syncRadar();
   });
-  radarObs.observe(cv);
+  compact.addEventListener('change', redrawStill);
+  document.fonts.ready.then(redrawStill);
+  redrawStill();
+  syncRadar();
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    syncRadar();
+  }).observe(cv);
 })();

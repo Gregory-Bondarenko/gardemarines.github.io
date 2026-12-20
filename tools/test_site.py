@@ -81,7 +81,7 @@ class SiteTest(unittest.TestCase):
             html = self.pages[route].source.replace(",", ".")
             results = re.findall(r"<dd>([\d.]+)%?</dd>", html.split('class="readout"')[1].split("</dl>")[0])
             self.assertEqual(list(map(float, results)), values[1])
-            rows = re.findall(r'--fill:([\d.]+)%"></i><b>(\d+) (?:из|of) (\d+)</b>', html)
+            rows = re.findall(r'data-fill="([\d.]+)%"></i><b>(\d+) (?:из|of) (\d+)</b>', html)
             self.assertEqual(len(rows), 8)
             for fill, hits, total in rows:
                 self.assertTrue(0 <= int(hits) <= int(total))
