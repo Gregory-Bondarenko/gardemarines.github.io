@@ -81,11 +81,14 @@ class SiteTest(unittest.TestCase):
             html = self.pages[route].source.replace(",", ".")
             results = re.findall(r"<dd>([\d.]+)%?</dd>", html.split('class="readout"')[1].split("</dl>")[0])
             self.assertEqual(list(map(float, results)), values[1])
-            rows = re.findall(r'data-fill="([\d.]+)%"></i><b>(\d+) (?:из|of) (\d+)</b>', html)
+            rows = re.findall(r'data-fill="([\d.]+)%"></i><b>(\d+)%</b>', html)
             self.assertEqual(len(rows), 8)
-            for fill, hits, total in rows:
-                self.assertTrue(0 <= int(hits) <= int(total))
-                self.assertAlmostEqual(float(fill), 100 * int(hits) / int(total), delta=.001)
+            counts = [(42, 44), (29, 44), (15, 44), (5, 44),
+                      (39, 45), (22, 45), (16, 45), (7, 45)]
+            for (fill, label), (hits, total) in zip(rows, counts):
+                share = 100 * hits / total
+                self.assertAlmostEqual(float(fill), share, delta=.001)
+                self.assertEqual(int(label), round(share))
             if route == "/":
                 reference = rows
             else:
