@@ -1,0 +1,33 @@
+#export-dialog{width:min(92vw,460px);padding:16px 21px 20px;border-radius:12px;background:#1a1a18}
+#export-dialog h2{font-size:clamp(21px,5vw,26px)}
+#manifest{display:block;width:100%;max-height:53dvh;object-fit:contain;margin:9px auto 16px}
+#export-dialog [hidden]{display:none}
+#export-dialog .export-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#export-dialog .export-buttons button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;min-height:46px;color:var(--paper);font:500 15px var(--body);border:1px solid #494741;background:transparent}
+#export-dialog .export-buttons #link-copy{grid-column:1/-1;background:var(--accent);color:var(--base);border-color:transparent}
+#export-dialog .export-buttons #copy{grid-column:1/-1;border:0;min-height:42px}
+#export-dialog .export-buttons button:hover{border-color:var(--accent);color:var(--accent)}
+#export-dialog #link-copy:hover{filter:brightness(1.1)}
+#export-dialog .export-buttons svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#share-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 1rem;color:var(--muted)}
+#share-notice a{color:var(--accent);text-decoration:underline}
+#manual{width:100%;margin-top:8px;font:inherit;padding:5px}
+@media(max-width:410px){#export-dialog{padding:10px 12px}#export-dialog .export-buttons button{font-size:14px;gap:5px}}
+#export-dialog #copy {min-height:44px}
+#export-dialog #copy-status {text-align:center;font-size:14px;line-height:20px}
+@media(max-height:760px) and (orientation:portrait){
+ #export-dialog{padding:8px 12px;max-height:96dvh}
+ #export-dialog #manifest{margin:4px auto 10px;max-height:calc(96dvh - 262px)}
+ #export-dialog #copy-status:not(:empty){margin-top:4px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:520px){
+ #export-dialog[open]{display:grid;width:min(94vw,740px);max-height:96dvh;padding:10px 16px;grid-template-columns:minmax(0,1fr) minmax(230px,1fr);column-gap:16px;grid-template-rows:auto 1fr auto auto;align-items:center}
+ #export-dialog form{grid-column:2;grid-row:1}
+ #export-dialog #manifest,#export-dialog #export-text{grid-column:1;grid-row:1/5;min-width:0;margin:0;height:calc(94dvh - 24px);max-height:450px}
+ #export-dialog .export-buttons{grid-column:2;grid-row:2}
+ #export-dialog #manual{grid-column:2;grid-row:3;min-width:0}
+ #export-dialog #copy-status{grid-column:2;grid-row:4;min-height:20px;margin-top:4px}
+ #export-dialog h2{font-size:21px}
+}
+#export-dialog form button{min-width:44px;min-height:44px}
+#export-dialog .export-buttons #copy{min-height:44px}

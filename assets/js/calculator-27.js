@@ -18,8 +18,8 @@ const ui = english ? {
   copied: 'Lineup copied',
   manual: 'Copy the selected text manually.',
   over: 'Over the point limit by ',
-  carrier: 'Only one aircraft carrier is allowed.',
-  required: 'Change your lineup. Missing classes: ',
+  carrier: 'Only one carrier allowed',
+  required: 'Missing: ',
   libertad: 'Libertad is banned.',
   lineup: 'Lineup ',
   ascending: 'Points, low to high',
@@ -41,7 +41,7 @@ const ui = english ? {
   manual: 'Скопируйте выделенный текст вручную.',
   over: 'Превышен лимит очков: +',
   carrier: 'Допускается только один авианосец',
-  required: 'Нужна замена. В состав должны войти: ',
+  required: 'Не хватает: ',
   libertad: 'Libertad запрещён',
   lineup: 'Состав ',
   ascending: 'Очки по возрастанию',
@@ -95,10 +95,127 @@ try {
   if (Array.isArray(ids) && ids.length <= 8 && ids.every(i => Number.isInteger(i) && ships[i])) roster = ids
 } catch {}
 
+const tr=(ru,en)=>english?en:ru
+const shared=Boolean(readShare())
+function readShare(){
+  const raw=location.hash.slice(1)
+  if(!/^wc27-v1-[0-9a-z]{1,2}(?:\.[0-9a-z]{1,2}){0,7}$/.test(raw))return null
+  const ids=raw.slice(8).split('.').map(s=>parseInt(s,36))
+  return ids.every(i=>ships[i])?ids:null
+}
+function sharedURL(){
+ const url=new URL(location.href)
+ url.search=''
+ url.hash='wc27-v1-'+roster.map(i=>i.toString(36)).join('.')
+ return url.href
+}
+if(location.hash.startsWith('#wc27-')){
+ const ids=readShare()
+ const box=document.createElement('div')
+ box.id='share-notice'
+ box.textContent=ids?tr('Состав по ссылке. Ваш черновик сохранён','Shared lineup. Your draft is safe'):tr('Не удалось прочитать ссылку','Invalid lineup link')
+ const home=document.createElement('a')
+ home.href=location.pathname
+ home.textContent=tr('Мой состав','My lineup')
+ box.append(home)
+ document.querySelector('.calc').before(box)
+ if(ids)roster=ids
+}
+addEventListener('hashchange',e=>{
+ if([e.oldURL,e.newURL].some(u=>new URL(u).hash.startsWith('#wc27-')))location.reload()
+})
+function preview(total,draft,errors){
+ const cv=$('manifest'),ctx=cv.getContext('2d')
+ const rows=order.flatMap(c=>roster.map(id=>rowById[id]).filter(s=>s.c===c))
+ const notes=errors.slice()
+ if(rows.length<8)notes.unshift(tr('Неполный состав','Incomplete lineup'))
+ const accent='#efc77a',paper='#faf6eb',muted='#c3bdb0',red='#ff7979'
+ ctx.font='500 38px Golos, sans-serif'
+ const warnings=notes.flatMap(note=>{
+   const lines=['']
+   for(const word of note.split(' ')){
+     const i=lines.length-1, line=(lines[i]+' '+word).trim()
+     if(ctx.measureText(line).width>935)lines.push(word)
+     else lines[i]=line
+   }
+   return lines
+ })
+ const start=450+(warnings.length?warnings.length*51+25:0)
+ cv.width=1080;cv.height=start+rows.length*86+84
+ cv.removeAttribute('aria-hidden')
+ cv.setAttribute('role','img')
+ cv.setAttribute('aria-label',$('export-text').value)
+ const write=(msg,x,y,size,color=paper,font='500',align='left',max=970)=>{
+   ctx.fillStyle=color;ctx.font=font+' '+size+'px '+(font==='600'?'Spectral':'Golos')
+   ctx.textAlign=align;ctx.fillText(msg,x,y,max)
+ }
+ const rule=(y,x=54,end=1026)=>{ctx.fillStyle='#48453e';ctx.fillRect(x,y,end-x,2)}
+ const paint=(photo,crest)=>{
+   ctx.fillStyle='#171715';ctx.fillRect(0,0,1080,cv.height)
+   if(photo){
+     ctx.drawImage(photo,0,0,1080,360)
+     const shade=ctx.createLinearGradient(0,0,0,360)
+     shade.addColorStop(0,'#00000045');shade.addColorStop(.79,'#17171500');shade.addColorStop(1,'#171715')
+     ctx.fillStyle=shade;ctx.fillRect(0,0,1080,360)
+   }
+   if(crest)ctx.drawImage(crest,49,32,86,86)
+   write('GARDEMARINES',crest?151:54,87,32,accent)
+   write(roster.length+' / 8 '+tr('кораблей','ships'),54,415,43,roster.length<8?red:paper)
+   write(total+' / 132 '+tr('очка','points'),1026,415,43,total>132?red:accent,'500','right')
+   if(warnings.length){
+     ctx.fillStyle=red
+     ctx.fillRect(54,450,5,warnings.length*51)
+     warnings.forEach((n,i)=>write(n,82,487+i*51,38,red))
+   }
+   rule(start)
+   rows.forEach((s,i)=>{
+     const y=start+i*86,first=rows[i-1]?.c!==s.c
+     if(i)rule(y,first?54:386)
+     if(first){
+       ctx.save();ctx.translate(54,y+23);ctx.scale(1.95,1.95);ctx.fillStyle=accent;ctx.fill(new Path2D(paths[s.c]));ctx.restore()
+       write(names[s.c],132,y+56,34,muted,'500','left',237)
+     }
+     write(s.n,386,y+57,41,paper,'500','left',540)
+     write(s.p,1026,y+57,41,accent,'500','right')
+   })
+   const end=start+rows.length*86
+   rule(end)
+   write('gardemarines.ru',540,cv.height-31,32,muted,'500','center')
+ }
+ paint()
+ const image=async src=>{const img=new Image();img.src=src;await img.decode();return img}
+ const id=++previewId
+ $('png').disabled=true
+ Promise.all([image('/assets/images/aurora.webp'),image('/assets/images/crest-medium.webp'),document.fonts.load('500 41px Golos')]).then(([a,b])=>{
+  if(id===previewId)paint(a,b)
+ }).catch(()=>{}).finally(()=>{if(id===previewId)$('png').disabled=false})
+ $('png').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=cv.toDataURL('image/png')
+  a.download='GDM-Winter-Cup-27'+(draft?'-draft':'')+'.png'
+  document.body.append(a)
+  a.click()
+  a.remove()
+ }
+}
+let previewId=0
+$('link-copy').onclick=async()=>{
+ const url=sharedURL()
+ try{await navigator.clipboard.writeText(url);$('copy-status').textContent=tr('Ссылка скопирована','Link copied')}
+ catch{const box=$('manual');box.value=url;box.hidden=false;box.focus();box.select();$('copy-status').textContent=ui.manual}
+}
+
+if(shared){
+ document.querySelector('.lang-btn').hash=location.hash
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();document.querySelector(a.hash).scrollIntoView()
+ })
+}
 function update(next, remember = true) {
   if (remember) undoStack.push(roster)
   roster = next
-  try { localStorage.setItem(key, JSON.stringify(roster)) } catch {}
+  if(shared && roster.length) document.querySelector('.lang-btn').hash=new URL(sharedURL()).hash
+  if(!shared) try { localStorage.setItem(key, JSON.stringify(roster)) } catch {}
   render()
 }
 
@@ -120,8 +237,7 @@ function catalog() {
 function openExport(total, errors) {
   const draft = roster.length < 8 || errors.length > 0
   const lines = [
-    ui.title,
-    draft ? ui.draft : ui.team,
+    ...(roster.length<8?[tr('Неполный состав','Incomplete lineup')]:[]),
     ui.ships + roster.length + ui.of + '8',
     ui.points + total + ui.of + '132',
     ...errors
@@ -133,9 +249,14 @@ function openExport(total, errors) {
     for (const ship of group) lines.push(shipLabel(ship) + ' (' + ship.p + ')')
   }
 
+  lines.push('', 'https://gardemarines.ru/')
   $('export-text').value = lines.join('\n')
   $('copy-status').textContent = ''
   $('download').onclick = () => downloadRoster(draft)
+  $('manual').hidden=true
+  $('export-text').hidden=true
+  $('manifest').hidden=false
+  preview(total,draft,errors)
   $('export-dialog').showModal()
 }
 
@@ -164,6 +285,8 @@ $('copy').onclick = async () => {
     await navigator.clipboard.writeText(field.value)
     $('copy-status').textContent = ui.copied
   } catch {
+    $('manifest').hidden=true
+    field.hidden=false
     field.focus()
     field.select()
     $('copy-status').textContent = ui.manual
