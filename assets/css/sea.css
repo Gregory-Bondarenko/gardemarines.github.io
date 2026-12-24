@@ -1,0 +1,4 @@
+.opening{position:relative;overflow:hidden}
+.opening:has(.ocean)::before{display:none}
+.opening .ocean{position:absolute;bottom:0;left:0;width:100%;max-width:none;z-index:-1;pointer-events:none;mask-image:linear-gradient(transparent,#000 20%,#000 65%,transparent)}
+@media(max-width:720px){.opening .ocean{bottom:auto}}
