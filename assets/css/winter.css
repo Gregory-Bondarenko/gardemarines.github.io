@@ -1,3 +1,4 @@
+@font-face {font-family:Golos;src:url(/assets/fonts/golos-ship.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0144,U+014D}
 .winter {padding-block:2rem 5rem}
 .winter .cup-heading,.calc-head,.row {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .winter .cup-heading {padding-block:clamp(2rem,5vw,4rem)}

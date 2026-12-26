@@ -186,7 +186,7 @@ function preview(total,draft,errors){
  const image=async src=>{const img=new Image();img.src=src;await img.decode();return img}
  const id=++previewId
  $('png').disabled=true
- Promise.all([image('/assets/images/aurora.webp'),image('/assets/images/crest-medium.webp'),document.fonts.load('500 41px Golos')]).then(([a,b])=>{
+ Promise.all([image('/assets/images/aurora.webp'),image('/assets/images/crest-medium.webp'),document.fonts.load('500 41px Golos', 'GDM '+rows.map(s=>s.n).join(' '))]).then(([a,b])=>{
   if(id===previewId)paint(a,b)
  }).catch(()=>{}).finally(()=>{if(id===previewId)$('png').disabled=false})
  $('png').onclick=()=>{
